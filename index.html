@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIT REVOLUTION | Transformez votre corps, libérez votre potentiel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-dark: #121212;
+      --secondary-dark: #1e1e1e;
+      --accent-red: #ff2e2e;
+      --accent-light: #f5f5f5;
+      --text-primary: #ffffff;
+      --text-secondary: #cccccc;
+      --highlight: #ff4d4d;
+      --section-padding: 6rem 10%;
+      --transition: all 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--primary-dark);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 800px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 0 2rem;
+      max-width: 1200px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-red);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero h1 span::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: var(--accent-red);
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .hero p {
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      color: var(--text-secondary);
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: rgba(18, 18, 18, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 5%;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent-red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-red);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-red);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Sections */
+    section {
+      padding: var(--section-padding);
+      position: relative;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--accent-red);
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      margin-bottom: 3rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+    }
+
+    .highlight {
+      color: var(--accent-red);
+      font-weight: 600;
+    }
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin: 3rem 0;
+    }
+
+    .card {
+      background: var(--secondary-dark);
+      border-radius: 12px;
+      padding: 2.5rem;
+      transition: var(--transition);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255, 46, 46, 0.1) 0%, rgba(18, 18, 18, 0.8) 100%);
+      z-index: -1;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent-red);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .card h3 i {
+      font-size: 1.8rem;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+    }
+
+    /* List Styles */
+    .feature-list {
+      list-style: none;
+      margin: 3rem 0;
+    }
+
+    .feature-list li {
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      background: var(--secondary-dark);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: var(--transition);
+    }
+
+    .feature-list li:hover {
+      transform: translateX(10px);
+    }
+
+    .feature-list li i {
+      color: var(--accent-red);
+      font-size: 1.5rem;
+    }
+
+    /* Pricing Section */
+    .pricing {
+      background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1975&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      text-align: center;
+      padding: 5rem 10%;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+
+    .pricing-card {
+      background: var(--secondary-dark);
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card.popular {
+      border: 2px solid var(--accent-red);
+    }
+
+    .pricing-card.popular::before {
+      content: 'POPULAIRE';
+      position: absolute;
+      top: 20px;
+      right: -30px;
+      background: var(--accent-red);
+      color: white;
+      padding: 0.3rem 3rem;
+      transform: rotate(45deg);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .pricing-card .price {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--accent-red);
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-card .price span {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin-bottom: 2.5rem;
+    }
+
+    .pricing-card ul li {
+      padding: 0.8rem 0;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .pricing-card ul li i {
+      color: var(--accent-red);
+      margin-right: 0.5rem;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: var(--secondary-dark);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: var(--primary-dark);
+      padding: 2rem;
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-size: 5rem;
+      color: var(--accent-red);
+      opacity: 0.2;
+      font-family: serif;
+      line-height: 1;
+    }
+
+    .testimonial-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      color: var(--text-secondary);
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-red);
+    }
+
+    .author-info h4 {
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .author-info p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      background: var(--accent-red);
+      color: var(--text-primary);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 46, 46, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 46, 46, 0.4);
+      background: #ff3d3d;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent-red);
+      color: var(--accent-red);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-red);
+      color: var(--text-primary);
+    }
+
+    .btn i {
+      font-size: 1.2rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--secondary-dark);
+      padding: 4rem 10% 2rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .footer-logo span {
+      color: var(--accent-red);
+    }
+
+    .footer-about p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .social-links a {
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--accent-red);
+      transform: translateY(-3px);
+    }
+
+    .footer-links h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-red);
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 2rem;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 1s ease-out forwards;
+    }
+
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    .delay-4 { animation-delay: 0.8s; }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      :root {
+        --section-padding: 5rem 8%;
+      }
+
+      .nav-links {
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --section-padding: 4rem 5%;
+      }
+
+      .navbar {
+        padding: 1.5rem 5%;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 350px;
+        height: 100vh;
+        background: var(--primary-dark);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transition: var(--transition);
+        z-index: 999;
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+        z-index: 1000;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      :root {
+        --section-padding: 3rem 5%;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="#" class="logo">FIT<span>REVOLUTION</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#programs">Programmes</a></li>
+      <li><a href="#pricing">Tarifs</a></li>
+      <li><a href="#testimonials">Témoignages</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="mobile-menu-btn">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="fade-in">Transformez <span>votre corps</span>, libérez votre potentiel</h1>
+      <p class="fade-in delay-1">Rejoignez la révolution fitness avec des programmes personnalisés et des coachs experts pour atteindre vos objectifs</p>
+      <div class="fade-in delay-2">
+        <a href="#pricing" class="btn">Essai gratuit <i class="fas fa-fire"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="fade-in delay-3">
+    <h2 class="section-title">Notre philosophie</h2>
+    <p class="section-subtitle">
+      Chez FIT REVOLUTION, nous croyons que chacun peut transformer son corps et sa vie avec le bon encadrement, la bonne motivation et les bonnes techniques.
+    </p>
+    
+    <div class="grid">
+      <div class="card">
+        <h3><i class="fas fa-dumbbell"></i> Équipement premium</h3>
+        <p>Matériel de dernière génération pour des entraînements optimaux et sécurisés.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-user-tie"></i> Coachs experts</h3>
+        <p>Des professionnels certifiés pour vous guider vers vos objectifs personnels.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-heartbeat"></i> Approche holistique</h3>
+        <p>Combinaison parfaite entre entraînement, nutrition et bien-être mental.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Section -->
+  <section id="programs">
+    <h2 class="section-title">Nos programmes</h2>
+    <p class="section-subtitle">Des solutions adaptées à tous les niveaux et objectifs</p>
+    
+    <ul class="feature-list">
+      <li>
+        <i class="fas fa-running"></i>
+        <div>
+          <strong>Perte de poids</strong> - Programme complet combinant cardio et musculation pour brûler les graisses efficacement
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-dumbbell"></i>
+        <div>
+          <strong>Prise de masse</strong> - Développez votre musculature avec des exercices ciblés et un suivi nutritionnel
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-heart"></i>
+        <div>
+          <strong>Remise en forme</strong> - Retrouvez énergie et vitalité avec des séances adaptées à votre condition
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-medal"></i>
+        <div>
+          <strong>Préparation compétition</strong> - Programme intensif pour les athlètes souhaitant performer
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-child"></i>
+        <div>
+          <strong>Fitness senior</strong> - Maintenez votre mobilité et votre santé avec des exercices adaptés
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="pricing">
+    <h2 class="section-title">Nos offres</h2>
+    <p class="section-subtitle">Choisissez la formule qui correspond à vos ambitions</p>
+    
+    <div class="pricing-grid">
+      <div class="pricing-card fade-in">
+        <h3>Débutant</h3>
+        <div class="price">39€ <span>/mois</span></div>
+        <ul>
+          <li><i class="fas fa-check"></i> Accès illimité à la salle</li>
+          <li><i class="fas fa-check"></i> Horaires standards</li>
+          <li><i class="fas fa-check"></i> 1 séance coaching/mois</li>
+          <li><i class="fas fa-times"></i> Programme personnalisé</li>
+          <li><i class="fas fa-times"></i> Accès aux cours collectifs</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Choisir cette offre</a>
+      </div>
+      
+      <div class="pricing-card popular fade-in delay-1">
+        <h3>Avancé</h3>
+        <div class="price">69€ <span>/mois</span></div>
+        <ul>
+          <li><i class="fas fa-check"></i> Accès illimité à la salle</li>
+          <li><i class="fas fa-check"></i> Horaires étendus</li>
+          <li><i class="fas fa-check"></i> 4 séances coaching/mois</li>
+          <li><i class="fas fa-check"></i> Programme personnalisé</li>
+          <li><i class="fas fa-check"></i> Accès illimité aux cours</li>
+        </ul>
+        <a href="#contact" class="btn">Choisir cette offre</a>
+      </div>
+      
+      <div class="pricing-card fade-in delay-2">
+        <h3>Premium</h3>
+        <div class="price">99€ <span>/mois</span></div>
+        <ul>
+          <li><i class="fas fa-check"></i> Accès illimité 24/7</li>
+          <li><i class="fas fa-check"></i> Coach personnel dédié</li>
+          <li><i class="fas fa-check"></i> Suivi nutritionnel</li>
+          <li><i class="fas fa-check"></i> Programme sur mesure</li>
+          <li><i class="fas fa-check"></i> Cours illimités + spa</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Choisir cette offre</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="testimonials">
+    <h2 class="section-title">Ils nous font confiance</h2>
+    <p class="section-subtitle">Découvrez les témoignages de nos membres</p>
+    
+    <div class="testimonial-grid">
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-content">
+          <p class="testimonial-text">En seulement 3 mois, j'ai perdu 12kg grâce au programme personnalisé et au suivi des coachs. Une vraie révolution pour moi !</p>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah M." class="author-avatar">
+            <div class="author-info">
+              <h4>Sarah M.</h4>
+              <p>Membre depuis 2022</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card fade-in delay-1">
+        <div class="testimonial-content">
+          <p class="testimonial-text">L'ambiance et la qualité des équipements n'ont rien à voir avec les autres salles. Je me suis enfin pris au jeu du fitness !</p>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Thomas L." class="author-avatar">
+            <div class="author-info">
+              <h4>Thomas L.</h4>
+              <p>Membre depuis 2021</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card fade-in delay-2">
+        <div class="testimonial-content">
+          <p class="testimonial-text">Après mon accouchement, les coachs m'ont aidée à retrouver confiance en moi avec un programme adapté. Merci FIT REVOLUTION !</p>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Amélie D." class="author-avatar">
+            <div class="author-info">
+              <h4>Amélie D.</h4>
+              <p>Membre depuis 2023</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2 class="section-title">Prêt à commencer ?</h2>
+    <p class="section-subtitle">Contactez-nous pour un essai gratuit ou pour plus d'informations</p>
+    
+    <div class="grid">
+      <div class="card">
+        <h3><i class="fas fa-map-marker-alt"></i> Notre salle</h3>
+        <p>123 Rue du Fitness<br>75015 Paris, France</p>
+        
+        <h3 style="margin-top: 2rem;"><i class="fas fa-clock"></i> Horaires</h3>
+        <p>Lundi - Vendredi: 6h - 23h<br>
+        Samedi: 8h - 20h<br>
+        Dimanche: 9h - 16h</p>
+        
+        <h3 style="margin-top: 2rem;"><i class="fas fa-phone"></i> Contact</h3>
+        <p>Email: <a href="mailto:contact@fitrevolution.com" style="color: var(--accent-red);">contact@fitrevolution.com</a><br>
+        Téléphone: <a href="tel:+33123456789" style="color: var(--accent-red);">01 23 45 67 89</a></p>
+      </div>
+      
+      <form class="card">
+        <h3 style="margin-bottom: 2rem;">Demandez votre essai gratuit</h3>
+        <div style="display: grid; gap: 1.5rem;">
+          <div>
+            <input type="text" placeholder="Votre nom" style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+          </div>
+          <div>
+            <input type="email" placeholder="Votre email" style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+          </div>
+          <div>
+            <input type="tel" placeholder="Votre téléphone" style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+          </div>
+          <div>
+            <select style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+              <option>Programme qui vous intéresse</option>
+              <option>Perte de poids</option>
+              <option>Prise de masse</option>
+              <option>Remise en forme</option>
+              <option>Préparation compétition</option>
+              <option>Fitness senior</option>
+            </select>
+          </div>
+          <div>
+            <textarea placeholder="Votre message (optionnel)" rows="4" style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;"></textarea>
+          </div>
+          <button type="submit" class="btn">Envoyer la demande <i class="fas fa-paper-plane"></i></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-about">
+        <a href="#" class="footer-logo">FIT<span>REVOLUTION</span></a>
+        <p>Transformez votre corps, libérez votre potentiel avec notre salle de fitness premium et nos coachs experts.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h3>Liens rapides</h3>
+        <ul>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#programs">Programmes</a></li>
+          <li><a href="#pricing">Tarifs</a></li>
+          <li><a href="#testimonials">Témoignages</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#">Coaching personnel</a></li>
+          <li><a href="#">Nutrition</a></li>
+          <li><a href="#">Cours collectifs</a></li>
+          <li><a href="#">Espace bien-être</a></li>
+          <li><a href="#">Événements</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h3>Légal</h3>
+        <ul>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">CGU</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2023 FIT REVOLUTION. Tous droits réservés. <span style="color: var(--accent-red);">Transformez votre vie.</span></p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      menuBtn.innerHTML = navLinks.classList.contains('active') 
+        ? '<i class="fas fa-times"></i>' 
+        : '<i class="fas fa-bars"></i>';
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        document.querySelector('.navbar').classList.add('scrolled');
+      } else {
+        document.querySelector('.navbar').classList.remove('scrolled');
+      }
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        if (navLinks.classList.contains('active')) {
+          navLinks.classList.remove('active');
+          menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        }
+
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Intersection Observer for animations
+    const fadeElements = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeElements.forEach(element => {
+      observer.observe(element);
+    });
+  </script>
+</body>
+</html>
