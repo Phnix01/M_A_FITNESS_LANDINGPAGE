@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FIT REVOLUTION | Transformez votre corps, libérez votre potentiel</title>
+  <title>MA FITNESS | Transformez votre corps, libérez votre potentiel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <style>
     :root {
       --primary-dark: #121212;
@@ -37,6 +39,27 @@
       color: var(--text-primary);
       line-height: 1.7;
       overflow-x: hidden;
+    }
+
+    /* Animation Classes */
+    .gsap-fade-in {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    .gsap-slide-left {
+      opacity: 0;
+      transform: translateX(-100px);
+    }
+
+    .gsap-slide-right {
+      opacity: 0;
+      transform: translateX(100px);
+    }
+
+    .gsap-scale-up {
+      opacity: 0;
+      transform: scale(0.8);
     }
 
     /* Hero Section */
@@ -91,6 +114,52 @@
       max-width: 700px;
       margin: 0 auto 2.5rem;
       color: var(--text-secondary);
+    }
+
+    /* Floating Elements */
+    .floating-elements {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .floating-element {
+      position: absolute;
+      background: rgba(255, 46, 46, 0.1);
+      border-radius: 50%;
+    }
+
+    .float-1 {
+      width: 100px;
+      height: 100px;
+      top: 20%;
+      left: 10%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .float-2 {
+      width: 150px;
+      height: 150px;
+      bottom: 30%;
+      right: 15%;
+      animation: float 8s ease-in-out infinite reverse;
+    }
+
+    .float-3 {
+      width: 80px;
+      height: 80px;
+      top: 60%;
+      left: 20%;
+      animation: float 7s ease-in-out infinite 1s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
     }
 
     /* Navigation */
@@ -171,6 +240,7 @@
     section {
       padding: var(--section-padding);
       position: relative;
+      overflow: hidden;
     }
 
     .section-title {
@@ -635,7 +705,7 @@
 <body>
   <!-- Navigation -->
   <nav class="navbar">
-    <a href="#" class="logo">FIT<span>REVOLUTION</span></a>
+    <a href="#" class="logo">MA<span>FITNESS</span></a>
     <ul class="nav-links">
       <li><a href="#about">À propos</a></li>
       <li><a href="#programs">Programmes</a></li>
@@ -650,32 +720,37 @@
 
   <!-- Hero Section -->
   <section class="hero">
+    <div class="floating-elements">
+      <div class="floating-element float-1"></div>
+      <div class="floating-element float-2"></div>
+      <div class="floating-element float-3"></div>
+    </div>
     <div class="hero-content">
-      <h1 class="fade-in">Transformez <span>votre corps</span>, libérez votre potentiel</h1>
-      <p class="fade-in delay-1">Rejoignez la révolution fitness avec des programmes personnalisés et des coachs experts pour atteindre vos objectifs</p>
-      <div class="fade-in delay-2">
-        <a href="#pricing" class="btn">Essai gratuit <i class="fas fa-fire"></i></a>
+      <h1 class="gsap-fade-in">Transformez <span>votre corps</span>, libérez votre potentiel</h1>
+      <p class="gsap-fade-in">Rejoignez la révolution fitness avec des programmes personnalisés et des coachs experts pour atteindre vos objectifs</p>
+      <div>
+        <a href="#pricing" class="btn gsap-fade-in">Essai gratuit <i class="fas fa-fire"></i></a>
       </div>
     </div>
   </section>
 
   <!-- About Section -->
-  <section id="about" class="fade-in delay-3">
-    <h2 class="section-title">Notre philosophie</h2>
-    <p class="section-subtitle">
-      Chez FIT REVOLUTION, nous croyons que chacun peut transformer son corps et sa vie avec le bon encadrement, la bonne motivation et les bonnes techniques.
+  <section id="about">
+    <h2 class="section-title gsap-slide-left">Notre philosophie</h2>
+    <p class="section-subtitle gsap-slide-left">
+      Chez MA FITNESS, nous croyons que chacun peut transformer son corps et sa vie avec le bon encadrement, la bonne motivation et les bonnes techniques.
     </p>
     
     <div class="grid">
-      <div class="card">
+      <div class="card gsap-scale-up">
         <h3><i class="fas fa-dumbbell"></i> Équipement premium</h3>
         <p>Matériel de dernière génération pour des entraînements optimaux et sécurisés.</p>
       </div>
-      <div class="card">
+      <div class="card gsap-scale-up" style="animation-delay: 0.2s">
         <h3><i class="fas fa-user-tie"></i> Coachs experts</h3>
         <p>Des professionnels certifiés pour vous guider vers vos objectifs personnels.</p>
       </div>
-      <div class="card">
+      <div class="card gsap-scale-up" style="animation-delay: 0.4s">
         <h3><i class="fas fa-heartbeat"></i> Approche holistique</h3>
         <p>Combinaison parfaite entre entraînement, nutrition et bien-être mental.</p>
       </div>
@@ -684,35 +759,35 @@
 
   <!-- Programs Section -->
   <section id="programs">
-    <h2 class="section-title">Nos programmes</h2>
-    <p class="section-subtitle">Des solutions adaptées à tous les niveaux et objectifs</p>
+    <h2 class="section-title gsap-slide-right">Nos programmes</h2>
+    <p class="section-subtitle gsap-slide-right">Des solutions adaptées à tous les niveaux et objectifs</p>
     
     <ul class="feature-list">
-      <li>
+      <li class="gsap-fade-in">
         <i class="fas fa-running"></i>
         <div>
           <strong>Perte de poids</strong> - Programme complet combinant cardio et musculation pour brûler les graisses efficacement
         </div>
       </li>
-      <li>
+      <li class="gsap-fade-in" style="animation-delay: 0.1s">
         <i class="fas fa-dumbbell"></i>
         <div>
           <strong>Prise de masse</strong> - Développez votre musculature avec des exercices ciblés et un suivi nutritionnel
         </div>
       </li>
-      <li>
+      <li class="gsap-fade-in" style="animation-delay: 0.2s">
         <i class="fas fa-heart"></i>
         <div>
           <strong>Remise en forme</strong> - Retrouvez énergie et vitalité avec des séances adaptées à votre condition
         </div>
       </li>
-      <li>
+      <li class="gsap-fade-in" style="animation-delay: 0.3s">
         <i class="fas fa-medal"></i>
         <div>
           <strong>Préparation compétition</strong> - Programme intensif pour les athlètes souhaitant performer
         </div>
       </li>
-      <li>
+      <li class="gsap-fade-in" style="animation-delay: 0.4s">
         <i class="fas fa-child"></i>
         <div>
           <strong>Fitness senior</strong> - Maintenez votre mobilité et votre santé avec des exercices adaptés
@@ -723,13 +798,13 @@
 
   <!-- Pricing Section -->
   <section id="pricing" class="pricing">
-    <h2 class="section-title">Nos offres</h2>
-    <p class="section-subtitle">Choisissez la formule qui correspond à vos ambitions</p>
+    <h2 class="section-title gsap-fade-in">Nos offres</h2>
+    <p class="section-subtitle gsap-fade-in">Choisissez la formule qui correspond à vos ambitions</p>
     
     <div class="pricing-grid">
-      <div class="pricing-card fade-in">
+      <div class="pricing-card gsap-slide-left">
         <h3>Débutant</h3>
-        <div class="price">39€ <span>/mois</span></div>
+        <div class="price">25.000 FCFA <span>/mois</span></div>
         <ul>
           <li><i class="fas fa-check"></i> Accès illimité à la salle</li>
           <li><i class="fas fa-check"></i> Horaires standards</li>
@@ -740,9 +815,9 @@
         <a href="#contact" class="btn btn-outline">Choisir cette offre</a>
       </div>
       
-      <div class="pricing-card popular fade-in delay-1">
+      <div class="pricing-card popular gsap-fade-in">
         <h3>Avancé</h3>
-        <div class="price">69€ <span>/mois</span></div>
+        <div class="price">45.000 FCFA <span>/mois</span></div>
         <ul>
           <li><i class="fas fa-check"></i> Accès illimité à la salle</li>
           <li><i class="fas fa-check"></i> Horaires étendus</li>
@@ -753,9 +828,9 @@
         <a href="#contact" class="btn">Choisir cette offre</a>
       </div>
       
-      <div class="pricing-card fade-in delay-2">
+      <div class="pricing-card gsap-slide-right">
         <h3>Premium</h3>
-        <div class="price">99€ <span>/mois</span></div>
+        <div class="price">65.000 FCFA <span>/mois</span></div>
         <ul>
           <li><i class="fas fa-check"></i> Accès illimité 24/7</li>
           <li><i class="fas fa-check"></i> Coach personnel dédié</li>
@@ -770,43 +845,43 @@
 
   <!-- Testimonials Section -->
   <section id="testimonials" class="testimonials">
-    <h2 class="section-title">Ils nous font confiance</h2>
-    <p class="section-subtitle">Découvrez les témoignages de nos membres</p>
+    <h2 class="section-title gsap-slide-left">Ils nous font confiance</h2>
+    <p class="section-subtitle gsap-slide-left">Découvrez les témoignages de nos membres</p>
     
     <div class="testimonial-grid">
-      <div class="testimonial-card fade-in">
+      <div class="testimonial-card gsap-scale-up">
         <div class="testimonial-content">
-          <p class="testimonial-text">En seulement 3 mois, j'ai perdu 12kg grâce au programme personnalisé et au suivi des coachs. Une vraie révolution pour moi !</p>
+          <p class="testimonial-text">En seulement 3 mois, j'ai perdu 12kg grâce au programme personnalisé et au suivi des coachs. MA FITNESS a vraiment changé ma vie !</p>
           <div class="testimonial-author">
-            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah M." class="author-avatar">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Aïcha Oumarou" class="author-avatar">
             <div class="author-info">
-              <h4>Sarah M.</h4>
+              <h4>Aïcha Oumarou</h4>
               <p>Membre depuis 2022</p>
             </div>
           </div>
         </div>
       </div>
       
-      <div class="testimonial-card fade-in delay-1">
+      <div class="testimonial-card gsap-scale-up" style="animation-delay: 0.2s">
         <div class="testimonial-content">
           <p class="testimonial-text">L'ambiance et la qualité des équipements n'ont rien à voir avec les autres salles. Je me suis enfin pris au jeu du fitness !</p>
           <div class="testimonial-author">
-            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Thomas L." class="author-avatar">
+            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Boubacar Diallo" class="author-avatar">
             <div class="author-info">
-              <h4>Thomas L.</h4>
+              <h4>Boubacar Diallo</h4>
               <p>Membre depuis 2021</p>
             </div>
           </div>
         </div>
       </div>
       
-      <div class="testimonial-card fade-in delay-2">
+      <div class="testimonial-card gsap-scale-up" style="animation-delay: 0.4s">
         <div class="testimonial-content">
-          <p class="testimonial-text">Après mon accouchement, les coachs m'ont aidée à retrouver confiance en moi avec un programme adapté. Merci FIT REVOLUTION !</p>
+          <p class="testimonial-text">Les coachs m'ont aidée à retrouver confiance en moi après ma grossesse. Un suivi exceptionnel et des résultats incroyables !</p>
           <div class="testimonial-author">
-            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Amélie D." class="author-avatar">
+            <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Fatima Mahamadou" class="author-avatar">
             <div class="author-info">
-              <h4>Amélie D.</h4>
+              <h4>Fatima Mahamadou</h4>
               <p>Membre depuis 2023</p>
             </div>
           </div>
@@ -817,13 +892,13 @@
 
   <!-- Contact Section -->
   <section id="contact">
-    <h2 class="section-title">Prêt à commencer ?</h2>
-    <p class="section-subtitle">Contactez-nous pour un essai gratuit ou pour plus d'informations</p>
+    <h2 class="section-title gsap-fade-in">Prêt à commencer ?</h2>
+    <p class="section-subtitle gsap-fade-in">Contactez-nous pour un essai gratuit ou pour plus d'informations</p>
     
     <div class="grid">
-      <div class="card">
+      <div class="card gsap-slide-left">
         <h3><i class="fas fa-map-marker-alt"></i> Notre salle</h3>
-        <p>123 Rue du Fitness<br>75015 Paris, France</p>
+        <p>Rue du Stade, Plateau<br>Niamey, Niger</p>
         
         <h3 style="margin-top: 2rem;"><i class="fas fa-clock"></i> Horaires</h3>
         <p>Lundi - Vendredi: 6h - 23h<br>
@@ -831,11 +906,11 @@
         Dimanche: 9h - 16h</p>
         
         <h3 style="margin-top: 2rem;"><i class="fas fa-phone"></i> Contact</h3>
-        <p>Email: <a href="mailto:contact@fitrevolution.com" style="color: var(--accent-red);">contact@fitrevolution.com</a><br>
-        Téléphone: <a href="tel:+33123456789" style="color: var(--accent-red);">01 23 45 67 89</a></p>
+        <p>Email: <a href="mailto:contact@mafitness-niger.com" style="color: var(--accent-red);">contact@mafitness-niger.com</a><br>
+        Téléphone: <a href="tel:+22790909900" style="color: var(--accent-red);">90 90 99 00</a></p>
       </div>
       
-      <form class="card">
+      <form class="card gsap-slide-right">
         <h3 style="margin-bottom: 2rem;">Demandez votre essai gratuit</h3>
         <div style="display: grid; gap: 1.5rem;">
           <div>
@@ -870,7 +945,7 @@
   <footer>
     <div class="footer-content">
       <div class="footer-about">
-        <a href="#" class="footer-logo">FIT<span>REVOLUTION</span></a>
+        <a href="#" class="footer-logo">MA<span>FITNESS</span></a>
         <p>Transformez votre corps, libérez votre potentiel avec notre salle de fitness premium et nos coachs experts.</p>
         <div class="social-links">
           <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -910,11 +985,240 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2023 FIT REVOLUTION. Tous droits réservés. <span style="color: var(--accent-red);">Transformez votre vie.</span></p>
+      <p>&copy; 2025 MA FITNESS. Tous droits réservés. <span style="color: var(--accent-red);">Transformez votre vie.</span></p>
     </div>
   </footer>
 
   <script>
+    // GSAP Animations Initialization
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero animations
+    gsap.from('.hero h1', {
+      duration: 1.5,
+      y: 100,
+      opacity: 0,
+      ease: 'power3.out',
+      delay: 0.5
+    });
+
+    gsap.from('.hero p', {
+      duration: 1.2,
+      y: 50,
+      opacity: 0,
+      ease: 'power3.out',
+      delay: 1
+    });
+
+    gsap.from('.hero .btn', {
+      duration: 1,
+      scale: 0,
+      opacity: 0,
+      ease: 'back.out(1.7)',
+      delay: 1.5
+    });
+
+    // Floating elements animation
+    gsap.to('.float-1', {
+      y: '+=30',
+      rotation: 360,
+      duration: 4,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+
+    gsap.to('.float-2', {
+      y: '+=40',
+      rotation: -360,
+      duration: 5,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut',
+      delay: 0.5
+    });
+
+    gsap.to('.float-3', {
+      y: '+=25',
+      rotation: 180,
+      duration: 3.5,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut',
+      delay: 1
+    });
+
+    // Section animations with ScrollTrigger
+    const animateElements = () => {
+      // About section
+      gsap.from('.gsap-slide-left', {
+        scrollTrigger: {
+          trigger: '#about',
+          start: 'top 80%',
+          end: 'bottom 20%',
+          toggleActions: 'play none none reverse'
+        },
+        x: -100,
+        opacity: 0,
+        duration: 1.2,
+        stagger: 0.2,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.gsap-scale-up', {
+        scrollTrigger: {
+          trigger: '#about',
+          start: 'top 80%',
+          end: 'bottom 20%',
+          toggleActions: 'play none none reverse'
+        },
+        scale: 0.8,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.3,
+        ease: 'back.out(1.2)'
+      });
+
+      // Programs section
+      gsap.from('#programs .gsap-slide-right', {
+        scrollTrigger: {
+          trigger: '#programs',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        x: 100,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out'
+      });
+
+      gsap.from('#programs .gsap-fade-in', {
+        scrollTrigger: {
+          trigger: '#programs',
+          start: 'top 70%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.2,
+        ease: 'power3.out'
+      });
+
+      // Pricing section
+      gsap.from('.pricing .gsap-fade-in', {
+        scrollTrigger: {
+          trigger: '.pricing',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 50,
+        opacity: 0,
+        duration: 1.2,
+        stagger: 0.3,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.pricing .gsap-slide-left', {
+        scrollTrigger: {
+          trigger: '.pricing',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        x: -100,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.pricing .gsap-slide-right', {
+        scrollTrigger: {
+          trigger: '.pricing',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        x: 100,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out'
+      });
+
+      // Testimonials section
+      gsap.from('.testimonials .gsap-slide-left', {
+        scrollTrigger: {
+          trigger: '.testimonials',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        x: -100,
+        opacity: 0,
+        duration: 1.2,
+        stagger: 0.2,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.gsap-scale-up', {
+        scrollTrigger: {
+          trigger: '.testimonials',
+          start: 'top 70%',
+          toggleActions: 'play none none reverse'
+        },
+        scale: 0.8,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.3,
+        ease: 'back.out(1.2)'
+      });
+
+      // Contact section
+      gsap.from('#contact .gsap-fade-in', {
+        scrollTrigger: {
+          trigger: '#contact',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+      });
+
+      gsap.from('#contact .gsap-slide-left', {
+        scrollTrigger: {
+          trigger: '#contact',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        x: -100,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out'
+      });
+
+      gsap.from('#contact .gsap-slide-right', {
+        scrollTrigger: {
+          trigger: '#contact',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        x: 100,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out'
+      });
+    };
+
+    // Initialize animations
+    animateElements();
+
+    // Navbar animation
+    gsap.from('.navbar', {
+      duration: 1,
+      y: -100,
+      opacity: 0,
+      ease: 'power3.out'
+    });
+
     // Mobile Menu Toggle
     const menuBtn = document.querySelector('.mobile-menu-btn');
     const navLinks = document.querySelector('.nav-links');
@@ -945,26 +1249,58 @@
           menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
         }
 
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-          behavior: 'smooth'
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          gsap.to(window, {
+            duration: 1,
+            scrollTo: {
+              y: targetElement,
+              offsetY: 70
+            },
+            ease: 'power3.inOut'
+          });
+        }
+      });
+    });
+
+    // Button hover animations
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        gsap.to(btn, {
+          scale: 1.05,
+          duration: 0.3,
+          ease: 'power2.out'
+        });
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        gsap.to(btn, {
+          scale: 1,
+          duration: 0.3,
+          ease: 'power2.out'
         });
       });
     });
 
-    // Intersection Observer for animations
-    const fadeElements = document.querySelectorAll('.fade-in');
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = 1;
-          entry.target.style.transform = 'translateY(0)';
-        }
+    // Card hover animations
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        gsap.to(card, {
+          y: -10,
+          duration: 0.4,
+          ease: 'power2.out'
+        });
       });
-    }, { threshold: 0.1 });
 
-    fadeElements.forEach(element => {
-      observer.observe(element);
+      card.addEventListener('mouseleave', () => {
+        gsap.to(card, {
+          y: 0,
+          duration: 0.4,
+          ease: 'power2.out'
+        });
+      });
     });
   </script>
 </body>
