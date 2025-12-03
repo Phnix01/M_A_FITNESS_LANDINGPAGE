@@ -8,8 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <style>
     :root {
       --primary-dark: #121212;
@@ -41,25 +39,57 @@
       overflow-x: hidden;
     }
 
-    /* Animation Classes */
-    .gsap-fade-in {
+    /* Animations générales */
+    .fade-in {
       opacity: 0;
-      transform: translateY(50px);
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
     }
 
-    .gsap-slide-left {
-      opacity: 0;
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .slide-in-left {
       transform: translateX(-100px);
+      opacity: 0;
+      transition: transform 0.8s ease-out, opacity 0.8s ease-out;
     }
 
-    .gsap-slide-right {
-      opacity: 0;
+    .slide-in-left.visible {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .slide-in-right {
       transform: translateX(100px);
+      opacity: 0;
+      transition: transform 0.8s ease-out, opacity 0.8s ease-out;
     }
 
-    .gsap-scale-up {
-      opacity: 0;
-      transform: scale(0.8);
+    .slide-in-right.visible {
+      transform: translateX(0);
+      opacity: 1;
     }
 
     /* Hero Section */
@@ -95,6 +125,12 @@
       color: var(--accent-red);
       position: relative;
       display: inline-block;
+      animation: textGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes textGlow {
+      from { text-shadow: 0 0 10px rgba(255, 46, 46, 0.5); }
+      to { text-shadow: 0 0 20px rgba(255, 46, 46, 0.8), 0 0 30px rgba(255, 46, 46, 0.6); }
     }
 
     .hero h1 span::after {
@@ -112,54 +148,88 @@
     .hero p {
       font-size: clamp(1.2rem, 2vw, 1.5rem);
       max-width: 700px;
-      margin: 0 auto 2.5rem;
+      margin: 0 auto 3rem;
       color: var(--text-secondary);
     }
 
-    /* Floating Elements */
-    .floating-elements {
+    /* Boutons d'application */
+    .app-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .app-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 2.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      min-width: 200px;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .app-btn::before {
+      content: '';
       position: absolute;
+      top: 0;
+      left: -100%;
       width: 100%;
       height: 100%;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 2;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
     }
 
-    .floating-element {
-      position: absolute;
-      background: rgba(255, 46, 46, 0.1);
-      border-radius: 50%;
+    .app-btn:hover::before {
+      left: 100%;
     }
 
-    .float-1 {
-      width: 100px;
-      height: 100px;
-      top: 20%;
-      left: 10%;
-      animation: float 6s ease-in-out infinite;
+    .android-btn {
+      background: linear-gradient(135deg, #3DDC84 0%, #1BB65C 100%);
+      color: #000;
     }
 
-    .float-2 {
-      width: 150px;
-      height: 150px;
-      bottom: 30%;
-      right: 15%;
-      animation: float 8s ease-in-out infinite reverse;
+    .ios-btn {
+      background: linear-gradient(135deg, #007AFF 0%, #0056CC 100%);
+      color: white;
     }
 
-    .float-3 {
-      width: 80px;
-      height: 80px;
-      top: 60%;
-      left: 20%;
-      animation: float 7s ease-in-out infinite 1s;
+    .app-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
     }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-20px) rotate(180deg); }
+    .app-btn .icon {
+      font-size: 2rem;
+      transition: var(--transition);
+    }
+
+    .app-btn:hover .icon {
+      transform: scale(1.2) rotate(5deg);
+    }
+
+    .app-btn .text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .app-btn .text span:first-child {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .app-btn .text span:last-child {
+      font-size: 1.3rem;
+      font-weight: 700;
     }
 
     /* Navigation */
@@ -181,6 +251,12 @@
       backdrop-filter: blur(10px);
       padding: 1rem 5%;
       box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+      animation: slideDown 0.5s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
     }
 
     .logo {
@@ -234,13 +310,17 @@
       color: var(--text-primary);
       font-size: 1.5rem;
       cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mobile-menu-btn:hover {
+      transform: rotate(90deg);
     }
 
     /* Sections */
     section {
       padding: var(--section-padding);
       position: relative;
-      overflow: hidden;
     }
 
     .section-title {
@@ -259,6 +339,12 @@
       height: 4px;
       background: var(--accent-red);
       border-radius: 2px;
+      animation: expandWidth 1.5s ease-out forwards;
+    }
+
+    @keyframes expandWidth {
+      from { width: 0; }
+      to { width: 60px; }
     }
 
     .section-subtitle {
@@ -304,7 +390,7 @@
     }
 
     .card:hover {
-      transform: translateY(-10px);
+      transform: translateY(-10px) scale(1.02);
       box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
     }
 
@@ -319,6 +405,11 @@
 
     .card h3 i {
       font-size: 1.8rem;
+      transition: var(--transition);
+    }
+
+    .card:hover h3 i {
+      transform: scale(1.2) rotate(10deg);
     }
 
     .card p {
@@ -341,15 +432,22 @@
       align-items: center;
       gap: 1rem;
       transition: var(--transition);
+      transform-origin: left;
     }
 
     .feature-list li:hover {
-      transform: translateX(10px);
+      transform: translateX(10px) scale(1.02);
+      box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.3);
     }
 
     .feature-list li i {
       color: var(--accent-red);
       font-size: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .feature-list li:hover i {
+      transform: rotate(15deg) scale(1.2);
     }
 
     /* Pricing Section */
@@ -376,6 +474,11 @@
       transition: var(--transition);
       position: relative;
       overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-15px) rotateX(5deg);
     }
 
     .pricing-card.popular {
@@ -406,6 +509,19 @@
       font-weight: 700;
       color: var(--accent-red);
       margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .pricing-card .price::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50%;
+      height: 2px;
+      background: var(--accent-red);
+      opacity: 0.5;
     }
 
     .pricing-card .price span {
@@ -422,11 +538,22 @@
       padding: 0.8rem 0;
       color: var(--text-secondary);
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: var(--transition);
+    }
+
+    .pricing-card ul li:hover {
+      color: var(--text-primary);
+      transform: translateX(5px);
     }
 
     .pricing-card ul li i {
       color: var(--accent-red);
       margin-right: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .pricing-card ul li:hover i {
+      transform: scale(1.3);
     }
 
     /* Testimonials */
@@ -445,6 +572,12 @@
       padding: 2rem;
       border-radius: 12px;
       position: relative;
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(255, 46, 46, 0.1);
     }
 
     .testimonial-card::before {
@@ -468,12 +601,25 @@
       font-style: italic;
       margin-bottom: 1.5rem;
       color: var(--text-secondary);
+      position: relative;
+    }
+
+    .testimonial-text::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 30%;
+      height: 1px;
+      background: var(--accent-red);
+      opacity: 0.5;
     }
 
     .testimonial-author {
       display: flex;
       align-items: center;
       gap: 1rem;
+      margin-top: 1.5rem;
     }
 
     .author-avatar {
@@ -482,6 +628,12 @@
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--accent-red);
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover .author-avatar {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(255, 46, 46, 0.5);
     }
 
     .author-info h4 {
@@ -513,10 +665,27 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
     }
 
     .btn:hover {
-      transform: translateY(-3px);
+      transform: translateY(-3px) scale(1.05);
       box-shadow: 0 8px 25px rgba(255, 46, 46, 0.4);
       background: #ff3d3d;
     }
@@ -535,6 +704,11 @@
 
     .btn i {
       font-size: 1.2rem;
+      transition: var(--transition);
+    }
+
+    .btn:hover i {
+      transform: translateX(5px);
     }
 
     /* Footer */
@@ -575,11 +749,20 @@
       color: var(--text-secondary);
       font-size: 1.5rem;
       transition: var(--transition);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-dark);
     }
 
     .social-links a:hover {
       color: var(--accent-red);
       transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 46, 46, 0.3);
     }
 
     .footer-links h3 {
@@ -600,11 +783,27 @@
       color: var(--text-secondary);
       text-decoration: none;
       transition: var(--transition);
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-links a::before {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-red);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover::before {
+      width: 100%;
     }
 
     .footer-links a:hover {
       color: var(--accent-red);
-      padding-left: 5px;
     }
 
     .footer-bottom {
@@ -614,20 +813,18 @@
       color: var(--text-secondary);
     }
 
-    /* Animations */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Form */
+    input, select, textarea {
+      font-family: 'Montserrat', sans-serif;
+      transition: var(--transition);
     }
 
-    .fade-in {
-      animation: fadeIn 1s ease-out forwards;
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-red) !important;
+      box-shadow: 0 0 0 2px rgba(255, 46, 46, 0.2);
+      transform: translateY(-2px);
     }
-
-    .delay-1 { animation-delay: 0.2s; }
-    .delay-2 { animation-delay: 0.4s; }
-    .delay-3 { animation-delay: 0.6s; }
-    .delay-4 { animation-delay: 0.8s; }
 
     /* Responsive Design */
     @media (max-width: 992px) {
@@ -637,6 +834,15 @@
 
       .nav-links {
         gap: 1.5rem;
+      }
+      
+      .app-buttons {
+        gap: 1.5rem;
+      }
+      
+      .app-btn {
+        min-width: 180px;
+        padding: 1rem 2rem;
       }
     }
 
@@ -667,6 +873,12 @@
 
       .nav-links.active {
         right: 0;
+        animation: slideInRight 0.5s ease-out;
+      }
+
+      @keyframes slideInRight {
+        from { transform: translateX(100%); }
+        to { transform: translateX(0); }
       }
 
       .mobile-menu-btn {
@@ -676,6 +888,17 @@
 
       .hero h1 {
         font-size: 3rem;
+      }
+      
+      .app-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .app-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: flex-start;
       }
 
       .grid {
@@ -694,6 +917,22 @@
 
       .hero h1 {
         font-size: 2.5rem;
+      }
+      
+      .hero p {
+        margin-bottom: 2.5rem;
+      }
+      
+      .app-btn {
+        padding: 1rem 1.5rem;
+      }
+      
+      .app-btn .icon {
+        font-size: 1.8rem;
+      }
+      
+      .app-btn .text span:last-child {
+        font-size: 1.1rem;
       }
 
       .footer-content {
@@ -720,37 +959,49 @@
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="floating-elements">
-      <div class="floating-element float-1"></div>
-      <div class="floating-element float-2"></div>
-      <div class="floating-element float-3"></div>
-    </div>
     <div class="hero-content">
-      <h1 class="gsap-fade-in">Transformez <span>votre corps</span>, libérez votre potentiel</h1>
-      <p class="gsap-fade-in">Rejoignez la révolution fitness avec des programmes personnalisés et des coachs experts pour atteindre vos objectifs</p>
-      <div>
-        <a href="#pricing" class="btn gsap-fade-in">Essai gratuit <i class="fas fa-fire"></i></a>
+      <h1 class="fade-in">Transformez <span>votre corps</span>, libérez votre potentiel</h1>
+      <p class="fade-in delay-1">Rejoignez la révolution fitness avec des programmes personnalisés et des coachs experts pour atteindre vos objectifs</p>
+      <div class="app-buttons fade-in delay-2">
+        <a href="#" class="app-btn android-btn pulse">
+          <div class="icon">
+            <i class="fab fa-android"></i>
+          </div>
+          <div class="text">
+            <span>Disponible sur</span>
+            <span>Google Play</span>
+          </div>
+        </a>
+        <a href="#" class="app-btn ios-btn pulse" style="animation-delay: 0.5s">
+          <div class="icon">
+            <i class="fab fa-apple"></i>
+          </div>
+          <div class="text">
+            <span>Télécharger sur</span>
+            <span>App Store</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- About Section -->
   <section id="about">
-    <h2 class="section-title gsap-slide-left">Notre philosophie</h2>
-    <p class="section-subtitle gsap-slide-left">
+    <h2 class="section-title slide-in-left">Notre philosophie</h2>
+    <p class="section-subtitle slide-in-right">
       Chez MA FITNESS, nous croyons que chacun peut transformer son corps et sa vie avec le bon encadrement, la bonne motivation et les bonnes techniques.
     </p>
     
     <div class="grid">
-      <div class="card gsap-scale-up">
+      <div class="card fade-in">
         <h3><i class="fas fa-dumbbell"></i> Équipement premium</h3>
         <p>Matériel de dernière génération pour des entraînements optimaux et sécurisés.</p>
       </div>
-      <div class="card gsap-scale-up" style="animation-delay: 0.2s">
+      <div class="card fade-in" style="transition-delay: 0.2s">
         <h3><i class="fas fa-user-tie"></i> Coachs experts</h3>
         <p>Des professionnels certifiés pour vous guider vers vos objectifs personnels.</p>
       </div>
-      <div class="card gsap-scale-up" style="animation-delay: 0.4s">
+      <div class="card fade-in" style="transition-delay: 0.4s">
         <h3><i class="fas fa-heartbeat"></i> Approche holistique</h3>
         <p>Combinaison parfaite entre entraînement, nutrition et bien-être mental.</p>
       </div>
@@ -759,35 +1010,35 @@
 
   <!-- Programs Section -->
   <section id="programs">
-    <h2 class="section-title gsap-slide-right">Nos programmes</h2>
-    <p class="section-subtitle gsap-slide-right">Des solutions adaptées à tous les niveaux et objectifs</p>
+    <h2 class="section-title slide-in-left">Nos programmes</h2>
+    <p class="section-subtitle slide-in-right">Des solutions adaptées à tous les niveaux et objectifs</p>
     
     <ul class="feature-list">
-      <li class="gsap-fade-in">
+      <li class="fade-in">
         <i class="fas fa-running"></i>
         <div>
           <strong>Perte de poids</strong> - Programme complet combinant cardio et musculation pour brûler les graisses efficacement
         </div>
       </li>
-      <li class="gsap-fade-in" style="animation-delay: 0.1s">
+      <li class="fade-in" style="transition-delay: 0.1s">
         <i class="fas fa-dumbbell"></i>
         <div>
           <strong>Prise de masse</strong> - Développez votre musculature avec des exercices ciblés et un suivi nutritionnel
         </div>
       </li>
-      <li class="gsap-fade-in" style="animation-delay: 0.2s">
+      <li class="fade-in" style="transition-delay: 0.2s">
         <i class="fas fa-heart"></i>
         <div>
           <strong>Remise en forme</strong> - Retrouvez énergie et vitalité avec des séances adaptées à votre condition
         </div>
       </li>
-      <li class="gsap-fade-in" style="animation-delay: 0.3s">
+      <li class="fade-in" style="transition-delay: 0.3s">
         <i class="fas fa-medal"></i>
         <div>
           <strong>Préparation compétition</strong> - Programme intensif pour les athlètes souhaitant performer
         </div>
       </li>
-      <li class="gsap-fade-in" style="animation-delay: 0.4s">
+      <li class="fade-in" style="transition-delay: 0.4s">
         <i class="fas fa-child"></i>
         <div>
           <strong>Fitness senior</strong> - Maintenez votre mobilité et votre santé avec des exercices adaptés
@@ -798,13 +1049,13 @@
 
   <!-- Pricing Section -->
   <section id="pricing" class="pricing">
-    <h2 class="section-title gsap-fade-in">Nos offres</h2>
-    <p class="section-subtitle gsap-fade-in">Choisissez la formule qui correspond à vos ambitions</p>
+    <h2 class="section-title fade-in">Nos offres</h2>
+    <p class="section-subtitle fade-in">Choisissez la formule qui correspond à vos ambitions</p>
     
     <div class="pricing-grid">
-      <div class="pricing-card gsap-slide-left">
+      <div class="pricing-card fade-in">
         <h3>Débutant</h3>
-        <div class="price">25.000 FCFA <span>/mois</span></div>
+        <div class="price">25.000 <span>FCFA/mois</span></div>
         <ul>
           <li><i class="fas fa-check"></i> Accès illimité à la salle</li>
           <li><i class="fas fa-check"></i> Horaires standards</li>
@@ -815,9 +1066,9 @@
         <a href="#contact" class="btn btn-outline">Choisir cette offre</a>
       </div>
       
-      <div class="pricing-card popular gsap-fade-in">
+      <div class="pricing-card popular fade-in" style="transition-delay: 0.2s">
         <h3>Avancé</h3>
-        <div class="price">45.000 FCFA <span>/mois</span></div>
+        <div class="price">45.000 <span>FCFA/mois</span></div>
         <ul>
           <li><i class="fas fa-check"></i> Accès illimité à la salle</li>
           <li><i class="fas fa-check"></i> Horaires étendus</li>
@@ -825,12 +1076,12 @@
           <li><i class="fas fa-check"></i> Programme personnalisé</li>
           <li><i class="fas fa-check"></i> Accès illimité aux cours</li>
         </ul>
-        <a href="#contact" class="btn">Choisir cette offre</a>
+        <a href="#contact" class="btn pulse">Choisir cette offre</a>
       </div>
       
-      <div class="pricing-card gsap-slide-right">
+      <div class="pricing-card fade-in" style="transition-delay: 0.4s">
         <h3>Premium</h3>
-        <div class="price">65.000 FCFA <span>/mois</span></div>
+        <div class="price">65.000 <span>FCFA/mois</span></div>
         <ul>
           <li><i class="fas fa-check"></i> Accès illimité 24/7</li>
           <li><i class="fas fa-check"></i> Coach personnel dédié</li>
@@ -845,28 +1096,28 @@
 
   <!-- Testimonials Section -->
   <section id="testimonials" class="testimonials">
-    <h2 class="section-title gsap-slide-left">Ils nous font confiance</h2>
-    <p class="section-subtitle gsap-slide-left">Découvrez les témoignages de nos membres</p>
+    <h2 class="section-title slide-in-left">Ils nous font confiance</h2>
+    <p class="section-subtitle slide-in-right">Découvrez les témoignages de nos membres</p>
     
     <div class="testimonial-grid">
-      <div class="testimonial-card gsap-scale-up">
+      <div class="testimonial-card fade-in">
         <div class="testimonial-content">
-          <p class="testimonial-text">En seulement 3 mois, j'ai perdu 12kg grâce au programme personnalisé et au suivi des coachs. MA FITNESS a vraiment changé ma vie !</p>
+          <p class="testimonial-text">En seulement 3 mois, j'ai perdu 12kg grâce au programme personnalisé et au suivi des coachs. Une vraie révolution pour moi !</p>
           <div class="testimonial-author">
-            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Aïcha Oumarou" class="author-avatar">
+            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Aïcha Moussa" class="author-avatar">
             <div class="author-info">
-              <h4>Aïcha Oumarou</h4>
+              <h4>Aïcha Moussa</h4>
               <p>Membre depuis 2022</p>
             </div>
           </div>
         </div>
       </div>
       
-      <div class="testimonial-card gsap-scale-up" style="animation-delay: 0.2s">
+      <div class="testimonial-card fade-in" style="transition-delay: 0.2s">
         <div class="testimonial-content">
           <p class="testimonial-text">L'ambiance et la qualité des équipements n'ont rien à voir avec les autres salles. Je me suis enfin pris au jeu du fitness !</p>
           <div class="testimonial-author">
-            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Boubacar Diallo" class="author-avatar">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Boubacar Diallo" class="author-avatar">
             <div class="author-info">
               <h4>Boubacar Diallo</h4>
               <p>Membre depuis 2021</p>
@@ -875,13 +1126,13 @@
         </div>
       </div>
       
-      <div class="testimonial-card gsap-scale-up" style="animation-delay: 0.4s">
+      <div class="testimonial-card fade-in" style="transition-delay: 0.4s">
         <div class="testimonial-content">
-          <p class="testimonial-text">Les coachs m'ont aidée à retrouver confiance en moi après ma grossesse. Un suivi exceptionnel et des résultats incroyables !</p>
+          <p class="testimonial-text">Après mon accouchement, les coachs m'ont aidée à retrouver confiance en moi avec un programme adapté. Merci MA FITNESS !</p>
           <div class="testimonial-author">
-            <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Fatima Mahamadou" class="author-avatar">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Fatima Issaka" class="author-avatar">
             <div class="author-info">
-              <h4>Fatima Mahamadou</h4>
+              <h4>Fatima Issaka</h4>
               <p>Membre depuis 2023</p>
             </div>
           </div>
@@ -892,11 +1143,11 @@
 
   <!-- Contact Section -->
   <section id="contact">
-    <h2 class="section-title gsap-fade-in">Prêt à commencer ?</h2>
-    <p class="section-subtitle gsap-fade-in">Contactez-nous pour un essai gratuit ou pour plus d'informations</p>
+    <h2 class="section-title slide-in-left">Prêt à commencer ?</h2>
+    <p class="section-subtitle slide-in-right">Contactez-nous pour plus d'informations</p>
     
     <div class="grid">
-      <div class="card gsap-slide-left">
+      <div class="card fade-in">
         <h3><i class="fas fa-map-marker-alt"></i> Notre salle</h3>
         <p>Rue du Stade, Plateau<br>Niamey, Niger</p>
         
@@ -906,12 +1157,32 @@
         Dimanche: 9h - 16h</p>
         
         <h3 style="margin-top: 2rem;"><i class="fas fa-phone"></i> Contact</h3>
-        <p>Email: <a href="mailto:contact@mafitness-niger.com" style="color: var(--accent-red);">contact@mafitness-niger.com</a><br>
-        Téléphone: <a href="tel:+22790909900" style="color: var(--accent-red);">90 90 99 00</a></p>
+        <p>Email: <a href="mailto:contact@mafitness.ne" style="color: var(--accent-red);">contact@mafitness.ne</a><br>
+        Téléphone: <a href="tel:+22790909090" style="color: var(--accent-red);">90 90 90 90</a></p>
+        
+        <h3 style="margin-top: 2rem;"><i class="fas fa-mobile-alt"></i> Téléchargez l'app</h3>
+        <div class="app-buttons" style="margin-top: 1rem; justify-content: flex-start;">
+          <a href="#" class="app-btn android-btn" style="min-width: auto; padding: 0.8rem 1.5rem; margin-bottom: 0.5rem;">
+            <div class="icon">
+              <i class="fab fa-android"></i>
+            </div>
+            <div class="text">
+              <span>Android</span>
+            </div>
+          </a>
+          <a href="#" class="app-btn ios-btn" style="min-width: auto; padding: 0.8rem 1.5rem;">
+            <div class="icon">
+              <i class="fab fa-apple"></i>
+            </div>
+            <div class="text">
+              <span>iOS</span>
+            </div>
+          </a>
+        </div>
       </div>
       
-      <form class="card gsap-slide-right">
-        <h3 style="margin-bottom: 2rem;">Demandez votre essai gratuit</h3>
+      <form class="card fade-in" style="transition-delay: 0.2s">
+        <h3 style="margin-bottom: 2rem;">Demandez des informations</h3>
         <div style="display: grid; gap: 1.5rem;">
           <div>
             <input type="text" placeholder="Votre nom" style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
@@ -947,7 +1218,19 @@
       <div class="footer-about">
         <a href="#" class="footer-logo">MA<span>FITNESS</span></a>
         <p>Transformez votre corps, libérez votre potentiel avec notre salle de fitness premium et nos coachs experts.</p>
-        <div class="social-links">
+        <div class="app-buttons" style="justify-content: flex-start; margin-top: 1.5rem;">
+          <a href="#" class="app-btn android-btn" style="min-width: auto; padding: 0.8rem 1.2rem; margin-right: 0.5rem;">
+            <div class="icon">
+              <i class="fab fa-android"></i>
+            </div>
+          </a>
+          <a href="#" class="app-btn ios-btn" style="min-width: auto; padding: 0.8rem 1.2rem;">
+            <div class="icon">
+              <i class="fab fa-apple"></i>
+            </div>
+          </a>
+        </div>
+        <div class="social-links" style="margin-top: 1.5rem;">
           <a href="#"><i class="fab fa-facebook-f"></i></a>
           <a href="#"><i class="fab fa-instagram"></i></a>
           <a href="#"><i class="fab fa-twitter"></i></a>
@@ -990,235 +1273,6 @@
   </footer>
 
   <script>
-    // GSAP Animations Initialization
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Hero animations
-    gsap.from('.hero h1', {
-      duration: 1.5,
-      y: 100,
-      opacity: 0,
-      ease: 'power3.out',
-      delay: 0.5
-    });
-
-    gsap.from('.hero p', {
-      duration: 1.2,
-      y: 50,
-      opacity: 0,
-      ease: 'power3.out',
-      delay: 1
-    });
-
-    gsap.from('.hero .btn', {
-      duration: 1,
-      scale: 0,
-      opacity: 0,
-      ease: 'back.out(1.7)',
-      delay: 1.5
-    });
-
-    // Floating elements animation
-    gsap.to('.float-1', {
-      y: '+=30',
-      rotation: 360,
-      duration: 4,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut'
-    });
-
-    gsap.to('.float-2', {
-      y: '+=40',
-      rotation: -360,
-      duration: 5,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-      delay: 0.5
-    });
-
-    gsap.to('.float-3', {
-      y: '+=25',
-      rotation: 180,
-      duration: 3.5,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-      delay: 1
-    });
-
-    // Section animations with ScrollTrigger
-    const animateElements = () => {
-      // About section
-      gsap.from('.gsap-slide-left', {
-        scrollTrigger: {
-          trigger: '#about',
-          start: 'top 80%',
-          end: 'bottom 20%',
-          toggleActions: 'play none none reverse'
-        },
-        x: -100,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.2,
-        ease: 'power3.out'
-      });
-
-      gsap.from('.gsap-scale-up', {
-        scrollTrigger: {
-          trigger: '#about',
-          start: 'top 80%',
-          end: 'bottom 20%',
-          toggleActions: 'play none none reverse'
-        },
-        scale: 0.8,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.3,
-        ease: 'back.out(1.2)'
-      });
-
-      // Programs section
-      gsap.from('#programs .gsap-slide-right', {
-        scrollTrigger: {
-          trigger: '#programs',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        },
-        x: 100,
-        opacity: 0,
-        duration: 1.2,
-        ease: 'power3.out'
-      });
-
-      gsap.from('#programs .gsap-fade-in', {
-        scrollTrigger: {
-          trigger: '#programs',
-          start: 'top 70%',
-          toggleActions: 'play none none reverse'
-        },
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.2,
-        ease: 'power3.out'
-      });
-
-      // Pricing section
-      gsap.from('.pricing .gsap-fade-in', {
-        scrollTrigger: {
-          trigger: '.pricing',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        },
-        y: 50,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.3,
-        ease: 'power3.out'
-      });
-
-      gsap.from('.pricing .gsap-slide-left', {
-        scrollTrigger: {
-          trigger: '.pricing',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        },
-        x: -100,
-        opacity: 0,
-        duration: 1.2,
-        ease: 'power3.out'
-      });
-
-      gsap.from('.pricing .gsap-slide-right', {
-        scrollTrigger: {
-          trigger: '.pricing',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        },
-        x: 100,
-        opacity: 0,
-        duration: 1.2,
-        ease: 'power3.out'
-      });
-
-      // Testimonials section
-      gsap.from('.testimonials .gsap-slide-left', {
-        scrollTrigger: {
-          trigger: '.testimonials',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        },
-        x: -100,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.2,
-        ease: 'power3.out'
-      });
-
-      gsap.from('.gsap-scale-up', {
-        scrollTrigger: {
-          trigger: '.testimonials',
-          start: 'top 70%',
-          toggleActions: 'play none none reverse'
-        },
-        scale: 0.8,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.3,
-        ease: 'back.out(1.2)'
-      });
-
-      // Contact section
-      gsap.from('#contact .gsap-fade-in', {
-        scrollTrigger: {
-          trigger: '#contact',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        },
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out'
-      });
-
-      gsap.from('#contact .gsap-slide-left', {
-        scrollTrigger: {
-          trigger: '#contact',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        },
-        x: -100,
-        opacity: 0,
-        duration: 1.2,
-        ease: 'power3.out'
-      });
-
-      gsap.from('#contact .gsap-slide-right', {
-        scrollTrigger: {
-          trigger: '#contact',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        },
-        x: 100,
-        opacity: 0,
-        duration: 1.2,
-        ease: 'power3.out'
-      });
-    };
-
-    // Initialize animations
-    animateElements();
-
-    // Navbar animation
-    gsap.from('.navbar', {
-      duration: 1,
-      y: -100,
-      opacity: 0,
-      ease: 'power3.out'
-    });
-
     // Mobile Menu Toggle
     const menuBtn = document.querySelector('.mobile-menu-btn');
     const navLinks = document.querySelector('.nav-links');
@@ -1249,59 +1303,158 @@
           menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
         }
 
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
-        
-        if (targetElement) {
-          gsap.to(window, {
-            duration: 1,
-            scrollTo: {
-              y: targetElement,
-              offsetY: 70
-            },
-            ease: 'power3.inOut'
-          });
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          
+          // Add staggered delays for child elements
+          if (entry.target.classList.contains('feature-list')) {
+            const listItems = entry.target.querySelectorAll('li');
+            listItems.forEach((item, index) => {
+              item.style.transitionDelay = `${index * 0.1}s`;
+            });
+          }
+          
+          if (entry.target.classList.contains('grid')) {
+            const cards = entry.target.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+              card.style.transitionDelay = `${index * 0.2}s`;
+            });
+          }
+          
+          if (entry.target.classList.contains('testimonial-grid')) {
+            const testimonials = entry.target.querySelectorAll('.testimonial-card');
+            testimonials.forEach((card, index) => {
+              card.style.transitionDelay = `${index * 0.2}s`;
+            });
+          }
         }
       });
+    }, observerOptions);
+
+    // Observe all elements with animation classes
+    document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(element => {
+      observer.observe(element);
     });
 
-    // Button hover animations
-    document.querySelectorAll('.btn').forEach(btn => {
-      btn.addEventListener('mouseenter', () => {
-        gsap.to(btn, {
-          scale: 1.05,
-          duration: 0.3,
-          ease: 'power2.out'
-        });
-      });
-
-      btn.addEventListener('mouseleave', () => {
-        gsap.to(btn, {
-          scale: 1,
-          duration: 0.3,
-          ease: 'power2.out'
-        });
+    // Page load animations
+    window.addEventListener('load', () => {
+      const heroElements = document.querySelectorAll('.hero .fade-in');
+      heroElements.forEach((element, index) => {
+        element.style.transitionDelay = `${index * 0.3}s`;
+        element.classList.add('visible');
       });
     });
 
-    // Card hover animations
-    document.querySelectorAll('.card').forEach(card => {
+    // Form submission animation
+    const contactForm = document.querySelector('form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const submitBtn = this.querySelector('.btn');
+        const originalText = submitBtn.innerHTML;
+        
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+        submitBtn.disabled = true;
+        
+        // Simulate form submission
+        setTimeout(() => {
+          submitBtn.innerHTML = '<i class="fas fa-check"></i> Message envoyé !';
+          submitBtn.style.background = '#2ecc71';
+          
+          setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            submitBtn.style.background = '';
+            contactForm.reset();
+          }, 2000);
+        }, 1500);
+      });
+    }
+
+    // Add hover effect to pricing cards
+    document.querySelectorAll('.pricing-card').forEach(card => {
       card.addEventListener('mouseenter', () => {
-        gsap.to(card, {
-          y: -10,
-          duration: 0.4,
-          ease: 'power2.out'
-        });
+        card.style.transform = 'translateY(-15px) rotateX(5deg)';
       });
-
+      
       card.addEventListener('mouseleave', () => {
-        gsap.to(card, {
-          y: 0,
-          duration: 0.4,
-          ease: 'power2.out'
-        });
+        card.style.transform = 'translateY(0) rotateX(0)';
       });
     });
+
+    // App buttons interaction
+    document.querySelectorAll('.app-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const platform = this.classList.contains('android-btn') ? 'Android' : 'iOS';
+        const originalText = this.querySelector('.text').innerHTML;
+        
+        // Animation de téléchargement
+        this.querySelector('.text').innerHTML = platform === 'Android' 
+          ? '<span>Téléchargement...</span><span>Google Play</span>'
+          : '<span>Téléchargement...</span><span>App Store</span>';
+        
+        this.querySelector('.icon').innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        
+        // Simulation du téléchargement
+        setTimeout(() => {
+          this.querySelector('.text').innerHTML = originalText;
+          this.querySelector('.icon').innerHTML = platform === 'Android'
+            ? '<i class="fab fa-android"></i>'
+            : '<i class="fab fa-apple"></i>';
+          
+          // Message de confirmation
+          const message = document.createElement('div');
+          message.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--accent-red);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            z-index: 10000;
+            animation: slideIn 0.5s ease-out;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+          `;
+          message.innerHTML = `<i class="fas fa-check-circle"></i> L'application ${platform} sera bientôt disponible !`;
+          document.body.appendChild(message);
+          
+          setTimeout(() => {
+            message.style.animation = 'slideOut 0.5s ease-out forwards';
+            setTimeout(() => message.remove(), 500);
+          }, 3000);
+        }, 1500);
+      });
+    });
+
+    // Ajouter le style pour les animations du message
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
   </script>
 </body>
 </html>
