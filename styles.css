@@ -38,14 +38,14 @@
 }
 
 #lottie-container {
-  width: 253px;
-  height: 253px;
+  width: clamp(140px, 40vmin, 253px);
+  height: clamp(140px, 40vmin, 253px);
 }
 
 .splash-logo {
-  font-size: 2rem;
+  font-size: clamp(1.1rem, 4vw, 2rem);
   font-weight: 800;
-  letter-spacing: 4px;
+  letter-spacing: clamp(2px, 1vw, 4px);
   text-transform: uppercase;
   margin-top: 0.5rem;
   color: var(--text-primary);
