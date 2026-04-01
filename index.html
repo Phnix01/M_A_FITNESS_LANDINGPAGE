@@ -3,116 +3,956 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MA FITNESS - Transformez votre corps avec des programmes personnalisés, des coachs experts et des équipements premium à Niamey, Niger. Rejoignez la révolution fitness!">
-  <meta name="keywords" content="fitness, musculation, gym, sport, Niamey, Niger, coaching, perte de poids, prise de masse, remise en forme">
-  <meta name="author" content="MA FITNESS">
-  <meta name="robots" content="index, follow">
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mafitness.ne/">
-  <meta property="og:title" content="MA FITNESS | Transformez votre corps, libérez votre potentiel">
-  <meta property="og:description" content="Rejoignez la révolution fitness avec des programmes personnalisés et des coachs experts pour atteindre vos objectifs">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200">
-
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://mafitness.ne/">
-  <meta property="twitter:title" content="MA FITNESS | Transformez votre corps, libérez votre potentiel">
-  <meta property="twitter:description" content="Rejoignez la révolution fitness avec des programmes personnalisés et des coachs experts pour atteindre vos objectifs">
-  <meta property="twitter:image" content="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
-
   <title>MA FITNESS | Transformez votre corps, libérez votre potentiel</title>
-
-  <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-
-  <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-dark: #121212;
+      --secondary-dark: #1e1e1e;
+      --accent-red: #ff2e2e;
+      --accent-light: #f5f5f5;
+      --text-primary: #ffffff;
+      --text-secondary: #cccccc;
+      --highlight: #ff4d4d;
+      --section-padding: 6rem 10%;
+      --transition: all 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+    }
 
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="style.css">
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-  <!-- GSAP for advanced animations -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    html {
+      scroll-behavior: smooth;
+    }
 
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SportsActivityLocation",
-    "name": "MA FITNESS",
-    "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200",
-    "@id": "https://mafitness.ne",
-    "url": "https://mafitness.ne",
-    "telephone": "+22790909090",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Rue du Stade, Plateau",
-      "addressLocality": "Niamey",
-      "addressCountry": "NE"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 13.5127,
-      "longitude": 2.1124
-    },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "06:00",
-        "closes": "23:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Saturday",
-        "opens": "08:00",
-        "closes": "20:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Sunday",
-        "opens": "09:00",
-        "closes": "16:00"
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--primary-dark);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Animations générales */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .slide-in-left {
+      transform: translateX(-100px);
+      opacity: 0;
+      transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+    }
+
+    .slide-in-left.visible {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .slide-in-right {
+      transform: translateX(100px);
+      opacity: 0;
+      transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+    }
+
+    .slide-in-right.visible {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 800px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 0 2rem;
+      max-width: 1200px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-red);
+      position: relative;
+      display: inline-block;
+      animation: textGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes textGlow {
+      from { text-shadow: 0 0 10px rgba(255, 46, 46, 0.5); }
+      to { text-shadow: 0 0 20px rgba(255, 46, 46, 0.8), 0 0 30px rgba(255, 46, 46, 0.6); }
+    }
+
+    .hero h1 span::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: var(--accent-red);
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .hero p {
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      color: var(--text-secondary);
+    }
+
+    /* Boutons d'application */
+    .app-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+
+    .app-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+      min-width: 170px;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      color: white;
+      backdrop-filter: blur(4px);
+    }
+
+    .app-btn:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 46, 46, 0.1);
+      border-color: var(--accent-red);
+      box-shadow: 0 10px 28px rgba(255, 46, 46, 0.25);
+    }
+
+    .android-btn .icon {
+      color: #3DDC84;
+    }
+
+    .ios-btn .icon {
+      color: #ffffff;
+    }
+
+    .app-btn .icon {
+      font-size: 1.8rem;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .app-btn:hover .icon {
+      transform: scale(1.1);
+    }
+
+    .app-btn .text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .app-btn .text span:first-child {
+      font-size: 0.65rem;
+      opacity: 0.6;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .app-btn .text span:last-child {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: rgba(18, 18, 18, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 5%;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+      animation: slideDown 0.5s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent-red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-red);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-red);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mobile-menu-btn:hover {
+      transform: rotate(90deg);
+    }
+
+    /* Sections */
+    section {
+      padding: var(--section-padding);
+      position: relative;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--accent-red);
+      border-radius: 2px;
+      animation: expandWidth 1.5s ease-out forwards;
+    }
+
+    @keyframes expandWidth {
+      from { width: 0; }
+      to { width: 60px; }
+    }
+
+    .section-subtitle {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      margin-bottom: 3rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+    }
+
+    .highlight {
+      color: var(--accent-red);
+      font-weight: 600;
+    }
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin: 3rem 0;
+    }
+
+    .card {
+      background: var(--secondary-dark);
+      border-radius: 12px;
+      padding: 2.5rem;
+      transition: var(--transition);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255, 46, 46, 0.1) 0%, rgba(18, 18, 18, 0.8) 100%);
+      z-index: -1;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent-red);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .card h3 i {
+      font-size: 1.8rem;
+      transition: var(--transition);
+    }
+
+    .card:hover h3 i {
+      transform: scale(1.2) rotate(10deg);
+    }
+
+    .card p {
+      color: var(--text-secondary);
+    }
+
+    /* List Styles */
+    .feature-list {
+      list-style: none;
+      margin: 3rem 0;
+    }
+
+    .feature-list li {
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      background: var(--secondary-dark);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: var(--transition);
+      transform-origin: left;
+    }
+
+    .feature-list li:hover {
+      transform: translateX(10px) scale(1.02);
+      box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-list li i {
+      color: var(--accent-red);
+      font-size: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .feature-list li:hover i {
+      transform: rotate(15deg) scale(1.2);
+    }
+
+    /* Pricing Section */
+    .pricing {
+      background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1975&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      text-align: center;
+      padding: 5rem 10%;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+
+    .pricing-card {
+      background: var(--secondary-dark);
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-15px) rotateX(5deg);
+    }
+
+    .pricing-card.popular {
+      border: 2px solid var(--accent-red);
+    }
+
+    .pricing-card.popular::before {
+      content: 'POPULAIRE';
+      position: absolute;
+      top: 20px;
+      right: -30px;
+      background: var(--accent-red);
+      color: white;
+      padding: 0.3rem 3rem;
+      transform: rotate(45deg);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .pricing-card .price {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--accent-red);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .pricing-card .price::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50%;
+      height: 2px;
+      background: var(--accent-red);
+      opacity: 0.5;
+    }
+
+    .pricing-card .price span {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin-bottom: 2.5rem;
+    }
+
+    .pricing-card ul li {
+      padding: 0.8rem 0;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: var(--transition);
+    }
+
+    .pricing-card ul li:hover {
+      color: var(--text-primary);
+      transform: translateX(5px);
+    }
+
+    .pricing-card ul li i {
+      color: var(--accent-red);
+      margin-right: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .pricing-card ul li:hover i {
+      transform: scale(1.3);
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: var(--secondary-dark);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: var(--primary-dark);
+      padding: 2rem;
+      border-radius: 12px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(255, 46, 46, 0.1);
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-size: 5rem;
+      color: var(--accent-red);
+      opacity: 0.2;
+      font-family: serif;
+      line-height: 1;
+    }
+
+    .testimonial-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    .testimonial-text::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 30%;
+      height: 1px;
+      background: var(--accent-red);
+      opacity: 0.5;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-red);
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover .author-avatar {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(255, 46, 46, 0.5);
+    }
+
+    .author-info h4 {
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .author-info p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      background: var(--accent-red);
+      color: var(--text-primary);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 46, 46, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(255, 46, 46, 0.4);
+      background: #ff3d3d;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent-red);
+      color: var(--accent-red);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-red);
+      color: var(--text-primary);
+    }
+
+    .btn i {
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+
+    .btn:hover i {
+      transform: translateX(5px);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--secondary-dark);
+      padding: 4rem 10% 2rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .footer-logo span {
+      color: var(--accent-red);
+    }
+
+    .footer-about p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .social-links a {
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      transition: var(--transition);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-dark);
+    }
+
+    .social-links a:hover {
+      color: var(--accent-red);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 46, 46, 0.3);
+    }
+
+    .footer-links h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition);
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-links a::before {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-red);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover::before {
+      width: 100%;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-red);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 2rem;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    /* Form */
+    input, select, textarea {
+      font-family: 'Montserrat', sans-serif;
+      transition: var(--transition);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-red) !important;
+      box-shadow: 0 0 0 2px rgba(255, 46, 46, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      :root {
+        --section-padding: 5rem 8%;
       }
-    ],
-    "priceRange": "25000-65000 FCFA"
-  }
-  </script>
+
+      .nav-links {
+        gap: 1.5rem;
+      }
+      
+      .app-buttons {
+        gap: 1.5rem;
+      }
+      
+      .app-btn {
+        min-width: 180px;
+        padding: 1rem 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --section-padding: 4rem 5%;
+      }
+
+      .navbar {
+        padding: 1.5rem 5%;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 350px;
+        height: 100vh;
+        background: var(--primary-dark);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transition: var(--transition);
+        z-index: 999;
+      }
+
+      .nav-links.active {
+        right: 0;
+        animation: slideInRight 0.5s ease-out;
+      }
+
+      @keyframes slideInRight {
+        from { transform: translateX(100%); }
+        to { transform: translateX(0); }
+      }
+
+      .mobile-menu-btn {
+        display: block;
+        z-index: 1000;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .app-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .app-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: flex-start;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      :root {
+        --section-padding: 3rem 5%;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .hero p {
+        margin-bottom: 2.5rem;
+      }
+      
+      .app-btn {
+        padding: 1rem 1.5rem;
+      }
+      
+      .app-btn .icon {
+        font-size: 1.8rem;
+      }
+      
+      .app-btn .text span:last-child {
+        font-size: 1.1rem;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <!-- Navigation -->
-  <nav class="navbar" role="navigation" aria-label="Navigation principale">
-    <a href="#" class="logo" aria-label="MA FITNESS - Retour à l'accueil">MA<span>FITNESS</span></a>
+  <nav class="navbar">
+    <a href="#" class="logo">MA<span>FITNESS</span></a>
     <ul class="nav-links">
       <li><a href="#about">À propos</a></li>
       <li><a href="#programs">Programmes</a></li>
       <li><a href="#pricing">Tarifs</a></li>
-      <li><a href="#blog">Blog</a></li>
       <li><a href="#testimonials">Témoignages</a></li>
-      <li><a href="#booking">Réservation</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="mobile-menu-btn" aria-label="Menu mobile" aria-expanded="false">
+    <button class="mobile-menu-btn">
       <i class="fas fa-bars"></i>
     </button>
   </nav>
 
   <!-- Hero Section -->
-  <section class="hero" role="banner">
+  <section class="hero">
     <div class="hero-content">
       <h1 class="fade-in">Transformez <span>votre corps</span>, libérez votre potentiel</h1>
       <p class="fade-in delay-1">Rejoignez la révolution fitness avec des programmes personnalisés et des coachs experts pour atteindre vos objectifs</p>
       <div class="app-buttons fade-in delay-2">
-        <a href="https://play.google.com/store" class="app-btn android-btn pulse" target="_blank" rel="noopener noreferrer" aria-label="Télécharger sur Google Play">
+        <a href="#" class="app-btn android-btn">
           <div class="icon">
             <i class="fab fa-android"></i>
           </div>
@@ -121,7 +961,7 @@
             <span>Google Play</span>
           </div>
         </a>
-        <a href="https://apps.apple.com" class="app-btn ios-btn pulse" style="animation-delay: 0.5s" target="_blank" rel="noopener noreferrer" aria-label="Télécharger sur l'App Store">
+        <a href="#" class="app-btn ios-btn">
           <div class="icon">
             <i class="fab fa-apple"></i>
           </div>
@@ -140,20 +980,20 @@
     <p class="section-subtitle slide-in-right">
       Chez MA FITNESS, nous croyons que chacun peut transformer son corps et sa vie avec le bon encadrement, la bonne motivation et les bonnes techniques.
     </p>
-
+    
     <div class="grid">
-      <article class="card fade-in">
-        <h3><i class="fas fa-dumbbell" aria-hidden="true"></i> Équipement premium</h3>
+      <div class="card fade-in">
+        <h3><i class="fas fa-dumbbell"></i> Équipement premium</h3>
         <p>Matériel de dernière génération pour des entraînements optimaux et sécurisés.</p>
-      </article>
-      <article class="card fade-in" style="transition-delay: 0.2s">
-        <h3><i class="fas fa-user-tie" aria-hidden="true"></i> Coachs experts</h3>
+      </div>
+      <div class="card fade-in" style="transition-delay: 0.2s">
+        <h3><i class="fas fa-user-tie"></i> Coachs experts</h3>
         <p>Des professionnels certifiés pour vous guider vers vos objectifs personnels.</p>
-      </article>
-      <article class="card fade-in" style="transition-delay: 0.4s">
-        <h3><i class="fas fa-heartbeat" aria-hidden="true"></i> Approche holistique</h3>
+      </div>
+      <div class="card fade-in" style="transition-delay: 0.4s">
+        <h3><i class="fas fa-heartbeat"></i> Approche holistique</h3>
         <p>Combinaison parfaite entre entraînement, nutrition et bien-être mental.</p>
-      </article>
+      </div>
     </div>
   </section>
 
@@ -161,34 +1001,34 @@
   <section id="programs">
     <h2 class="section-title slide-in-left">Nos programmes</h2>
     <p class="section-subtitle slide-in-right">Des solutions adaptées à tous les niveaux et objectifs</p>
-
+    
     <ul class="feature-list">
       <li class="fade-in">
-        <i class="fas fa-running" aria-hidden="true"></i>
+        <i class="fas fa-running"></i>
         <div>
           <strong>Perte de poids</strong> - Programme complet combinant cardio et musculation pour brûler les graisses efficacement
         </div>
       </li>
       <li class="fade-in" style="transition-delay: 0.1s">
-        <i class="fas fa-dumbbell" aria-hidden="true"></i>
+        <i class="fas fa-dumbbell"></i>
         <div>
           <strong>Prise de masse</strong> - Développez votre musculature avec des exercices ciblés et un suivi nutritionnel
         </div>
       </li>
       <li class="fade-in" style="transition-delay: 0.2s">
-        <i class="fas fa-heart" aria-hidden="true"></i>
+        <i class="fas fa-heart"></i>
         <div>
           <strong>Remise en forme</strong> - Retrouvez énergie et vitalité avec des séances adaptées à votre condition
         </div>
       </li>
       <li class="fade-in" style="transition-delay: 0.3s">
-        <i class="fas fa-medal" aria-hidden="true"></i>
+        <i class="fas fa-medal"></i>
         <div>
           <strong>Préparation compétition</strong> - Programme intensif pour les athlètes souhaitant performer
         </div>
       </li>
       <li class="fade-in" style="transition-delay: 0.4s">
-        <i class="fas fa-child" aria-hidden="true"></i>
+        <i class="fas fa-child"></i>
         <div>
           <strong>Fitness senior</strong> - Maintenez votre mobilité et votre santé avec des exercices adaptés
         </div>
@@ -200,102 +1040,46 @@
   <section id="pricing" class="pricing">
     <h2 class="section-title fade-in">Nos offres</h2>
     <p class="section-subtitle fade-in">Choisissez la formule qui correspond à vos ambitions</p>
-
+    
     <div class="pricing-grid">
-      <article class="pricing-card fade-in">
+      <div class="pricing-card fade-in">
         <h3>Débutant</h3>
         <div class="price">25.000 <span>FCFA/mois</span></div>
         <ul>
-          <li><i class="fas fa-check" aria-hidden="true"></i> Accès illimité à la salle</li>
-          <li><i class="fas fa-check" aria-hidden="true"></i> Horaires standards</li>
-          <li><i class="fas fa-check" aria-hidden="true"></i> 1 séance coaching/mois</li>
-          <li><i class="fas fa-times" aria-hidden="true"></i> Programme personnalisé</li>
-          <li><i class="fas fa-times" aria-hidden="true"></i> Accès aux cours collectifs</li>
+          <li><i class="fas fa-check"></i> Accès illimité à la salle</li>
+          <li><i class="fas fa-check"></i> Horaires standards</li>
+          <li><i class="fas fa-check"></i> 1 séance coaching/mois</li>
+          <li><i class="fas fa-times"></i> Programme personnalisé</li>
+          <li><i class="fas fa-times"></i> Accès aux cours collectifs</li>
         </ul>
-        <a href="#booking" class="btn btn-outline">Choisir cette offre</a>
-      </article>
-
-      <article class="pricing-card popular fade-in" style="transition-delay: 0.2s">
+        <a href="#contact" class="btn btn-outline">Choisir cette offre</a>
+      </div>
+      
+      <div class="pricing-card popular fade-in" style="transition-delay: 0.2s">
         <h3>Avancé</h3>
         <div class="price">45.000 <span>FCFA/mois</span></div>
         <ul>
-          <li><i class="fas fa-check" aria-hidden="true"></i> Accès illimité à la salle</li>
-          <li><i class="fas fa-check" aria-hidden="true"></i> Horaires étendus</li>
-          <li><i class="fas fa-check" aria-hidden="true"></i> 4 séances coaching/mois</li>
-          <li><i class="fas fa-check" aria-hidden="true"></i> Programme personnalisé</li>
-          <li><i class="fas fa-check" aria-hidden="true"></i> Accès illimité aux cours</li>
+          <li><i class="fas fa-check"></i> Accès illimité à la salle</li>
+          <li><i class="fas fa-check"></i> Horaires étendus</li>
+          <li><i class="fas fa-check"></i> 4 séances coaching/mois</li>
+          <li><i class="fas fa-check"></i> Programme personnalisé</li>
+          <li><i class="fas fa-check"></i> Accès illimité aux cours</li>
         </ul>
-        <a href="#booking" class="btn pulse">Choisir cette offre</a>
-      </article>
-
-      <article class="pricing-card fade-in" style="transition-delay: 0.4s">
+        <a href="#contact" class="btn pulse">Choisir cette offre</a>
+      </div>
+      
+      <div class="pricing-card fade-in" style="transition-delay: 0.4s">
         <h3>Premium</h3>
         <div class="price">65.000 <span>FCFA/mois</span></div>
         <ul>
-          <li><i class="fas fa-check" aria-hidden="true"></i> Accès illimité 24/7</li>
-          <li><i class="fas fa-check" aria-hidden="true"></i> Coach personnel dédié</li>
-          <li><i class="fas fa-check" aria-hidden="true"></i> Suivi nutritionnel</li>
-          <li><i class="fas fa-check" aria-hidden="true"></i> Programme sur mesure</li>
-          <li><i class="fas fa-check" aria-hidden="true"></i> Cours illimités + spa</li>
+          <li><i class="fas fa-check"></i> Accès illimité 24/7</li>
+          <li><i class="fas fa-check"></i> Coach personnel dédié</li>
+          <li><i class="fas fa-check"></i> Suivi nutritionnel</li>
+          <li><i class="fas fa-check"></i> Programme sur mesure</li>
+          <li><i class="fas fa-check"></i> Cours illimités + spa</li>
         </ul>
-        <a href="#booking" class="btn btn-outline">Choisir cette offre</a>
-      </article>
-    </div>
-  </section>
-
-  <!-- Blog Section -->
-  <section id="blog" class="blog">
-    <h2 class="section-title slide-in-left">Blog & Actualités</h2>
-    <p class="section-subtitle slide-in-right">Découvrez nos derniers articles et conseils fitness</p>
-
-    <div class="blog-grid">
-      <article class="blog-card fade-in">
-        <div class="blog-image-wrapper">
-          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600" alt="5 exercices pour perdre du ventre" class="blog-image" loading="lazy">
-          <span class="blog-category">Entraînement</span>
-        </div>
-        <div class="blog-content">
-          <div class="blog-meta">
-            <span><i class="far fa-calendar" aria-hidden="true"></i> 5 Déc 2025</span>
-            <span><i class="far fa-user" aria-hidden="true"></i> Coach Ahmed</span>
-          </div>
-          <h3>5 exercices pour perdre du ventre rapidement</h3>
-          <p class="blog-excerpt">Découvrez les meilleurs exercices ciblés pour brûler la graisse abdominale et obtenir un ventre plat en quelques semaines.</p>
-          <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </article>
-
-      <article class="blog-card fade-in" style="transition-delay: 0.2s">
-        <div class="blog-image-wrapper">
-          <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600" alt="Nutrition pour la musculation" class="blog-image" loading="lazy">
-          <span class="blog-category">Nutrition</span>
-        </div>
-        <div class="blog-content">
-          <div class="blog-meta">
-            <span><i class="far fa-calendar" aria-hidden="true"></i> 3 Déc 2025</span>
-            <span><i class="far fa-user" aria-hidden="true"></i> Coach Fatima</span>
-          </div>
-          <h3>Guide complet de nutrition pour la prise de masse</h3>
-          <p class="blog-excerpt">Apprenez à structurer votre alimentation pour maximiser vos gains musculaires avec nos conseils d'experts en nutrition.</p>
-          <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </article>
-
-      <article class="blog-card fade-in" style="transition-delay: 0.4s">
-        <div class="blog-image-wrapper">
-          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600" alt="Importance du sommeil" class="blog-image" loading="lazy">
-          <span class="blog-category">Bien-être</span>
-        </div>
-        <div class="blog-content">
-          <div class="blog-meta">
-            <span><i class="far fa-calendar" aria-hidden="true"></i> 1 Déc 2025</span>
-            <span><i class="far fa-user" aria-hidden="true"></i> Dr. Moussa</span>
-          </div>
-          <h3>L'importance du sommeil dans la récupération musculaire</h3>
-          <p class="blog-excerpt">Découvrez pourquoi un sommeil de qualité est essentiel pour vos progrès en musculation et comment l'optimiser.</p>
-          <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </article>
+        <a href="#contact" class="btn btn-outline">Choisir cette offre</a>
+      </div>
     </div>
   </section>
 
@@ -303,107 +1087,46 @@
   <section id="testimonials" class="testimonials">
     <h2 class="section-title slide-in-left">Ils nous font confiance</h2>
     <p class="section-subtitle slide-in-right">Découvrez les témoignages de nos membres</p>
-
+    
     <div class="testimonial-grid">
-      <article class="testimonial-card fade-in">
+      <div class="testimonial-card fade-in">
         <div class="testimonial-content">
           <p class="testimonial-text">En seulement 3 mois, j'ai perdu 12kg grâce au programme personnalisé et au suivi des coachs. Une vraie révolution pour moi !</p>
           <div class="testimonial-author">
-            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Photo de Aïcha Moussa" class="author-avatar" loading="lazy">
+            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Aïcha Moussa" class="author-avatar">
             <div class="author-info">
               <h4>Aïcha Moussa</h4>
               <p>Membre depuis 2022</p>
             </div>
           </div>
         </div>
-      </article>
-
-      <article class="testimonial-card fade-in" style="transition-delay: 0.2s">
+      </div>
+      
+      <div class="testimonial-card fade-in" style="transition-delay: 0.2s">
         <div class="testimonial-content">
           <p class="testimonial-text">L'ambiance et la qualité des équipements n'ont rien à voir avec les autres salles. Je me suis enfin pris au jeu du fitness !</p>
           <div class="testimonial-author">
-            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Photo de Boubacar Diallo" class="author-avatar" loading="lazy">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Boubacar Diallo" class="author-avatar">
             <div class="author-info">
               <h4>Boubacar Diallo</h4>
               <p>Membre depuis 2021</p>
             </div>
           </div>
         </div>
-      </article>
-
-      <article class="testimonial-card fade-in" style="transition-delay: 0.4s">
+      </div>
+      
+      <div class="testimonial-card fade-in" style="transition-delay: 0.4s">
         <div class="testimonial-content">
           <p class="testimonial-text">Après mon accouchement, les coachs m'ont aidée à retrouver confiance en moi avec un programme adapté. Merci MA FITNESS !</p>
           <div class="testimonial-author">
-            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Photo de Fatima Issaka" class="author-avatar" loading="lazy">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Fatima Issaka" class="author-avatar">
             <div class="author-info">
               <h4>Fatima Issaka</h4>
               <p>Membre depuis 2023</p>
             </div>
           </div>
         </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Booking Section -->
-  <section id="booking" class="booking">
-    <h2 class="section-title slide-in-left">Réservez votre séance d'essai gratuite</h2>
-    <p class="section-subtitle slide-in-right">Venez découvrir nos installations et rencontrer nos coachs</p>
-
-    <div class="booking-container fade-in">
-      <form class="booking-form" id="bookingForm" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
-        <input type="hidden" name="subject" value="Nouvelle réservation - MA FITNESS">
-        <input type="hidden" name="from_name" value="MA FITNESS Website">
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="booking-name">Nom complet *</label>
-            <input type="text" id="booking-name" name="name" required placeholder="Votre nom">
-          </div>
-          <div class="form-group">
-            <label for="booking-email">Email *</label>
-            <input type="email" id="booking-email" name="email" required placeholder="votre@email.com">
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="booking-phone">Téléphone *</label>
-            <input type="tel" id="booking-phone" name="phone" required placeholder="90 00 00 00">
-          </div>
-          <div class="form-group">
-            <label for="booking-program">Programme souhaité *</label>
-            <select id="booking-program" name="program" required>
-              <option value="">Sélectionnez un programme</option>
-              <option value="Perte de poids">Perte de poids</option>
-              <option value="Prise de masse">Prise de masse</option>
-              <option value="Remise en forme">Remise en forme</option>
-              <option value="Préparation compétition">Préparation compétition</option>
-              <option value="Fitness senior">Fitness senior</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="booking-date">Date préférée *</label>
-            <input type="date" id="booking-date" name="date" required>
-          </div>
-          <div class="form-group">
-            <label for="booking-time">Heure préférée *</label>
-            <input type="time" id="booking-time" name="time" required>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="booking-message">Message (optionnel)</label>
-          <textarea id="booking-message" name="message" rows="4" placeholder="Parlez-nous de vos objectifs..."></textarea>
-        </div>
-
-        <button type="submit" class="btn">Réserver ma séance gratuite <i class="fas fa-calendar-check"></i></button>
-      </form>
+      </div>
     </div>
   </section>
 
@@ -411,34 +1134,24 @@
   <section id="contact">
     <h2 class="section-title slide-in-left">Prêt à commencer ?</h2>
     <p class="section-subtitle slide-in-right">Contactez-nous pour plus d'informations</p>
-
+    
     <div class="grid">
-      <article class="card fade-in">
-        <h3><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Notre salle</h3>
+      <div class="card fade-in">
+        <h3><i class="fas fa-map-marker-alt"></i> Notre salle</h3>
         <p>Rue du Stade, Plateau<br>Niamey, Niger</p>
-
-        <div class="map-container">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3936.7424476678394!2d2.1102399!3d13.5127000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDMwJzQ1LjciTiAywrAwNic0MC45IkU!5e0!3m2!1sfr!2sne!4v1234567890"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title="Localisation de MA FITNESS">
-          </iframe>
-        </div>
-
-        <h3 style="margin-top: 2rem;"><i class="fas fa-clock" aria-hidden="true"></i> Horaires</h3>
+        
+        <h3 style="margin-top: 2rem;"><i class="fas fa-clock"></i> Horaires</h3>
         <p>Lundi - Vendredi: 6h - 23h<br>
         Samedi: 8h - 20h<br>
         Dimanche: 9h - 16h</p>
-
-        <h3 style="margin-top: 2rem;"><i class="fas fa-phone" aria-hidden="true"></i> Contact</h3>
+        
+        <h3 style="margin-top: 2rem;"><i class="fas fa-phone"></i> Contact</h3>
         <p>Email: <a href="mailto:contact@mafitness.ne" style="color: var(--accent-red);">contact@mafitness.ne</a><br>
         Téléphone: <a href="tel:+22790909090" style="color: var(--accent-red);">90 90 90 90</a></p>
-
-        <h3 style="margin-top: 2rem;"><i class="fas fa-mobile-alt" aria-hidden="true"></i> Téléchargez l'app</h3>
+        
+        <h3 style="margin-top: 2rem;"><i class="fas fa-mobile-alt"></i> Téléchargez l'app</h3>
         <div class="app-buttons" style="margin-top: 1rem; justify-content: flex-start;">
-          <a href="https://play.google.com/store" class="app-btn android-btn" style="min-width: auto; padding: 0.8rem 1.5rem; margin-bottom: 0.5rem;" target="_blank" rel="noopener noreferrer">
+          <a href="#" class="app-btn android-btn" style="min-width: auto; padding: 0.8rem 1.5rem; margin-bottom: 0.5rem;">
             <div class="icon">
               <i class="fab fa-android"></i>
             </div>
@@ -446,7 +1159,7 @@
               <span>Android</span>
             </div>
           </a>
-          <a href="https://apps.apple.com" class="app-btn ios-btn" style="min-width: auto; padding: 0.8rem 1.5rem;" target="_blank" rel="noopener noreferrer">
+          <a href="#" class="app-btn ios-btn" style="min-width: auto; padding: 0.8rem 1.5rem;">
             <div class="icon">
               <i class="fab fa-apple"></i>
             </div>
@@ -455,24 +1168,22 @@
             </div>
           </a>
         </div>
-      </article>
-
-      <form class="card fade-in" style="transition-delay: 0.2s" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      </div>
+      
+      <form class="card fade-in" style="transition-delay: 0.2s">
         <h3 style="margin-bottom: 2rem;">Demandez des informations</h3>
-        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
-        <input type="hidden" name="subject" value="Demande d'information - MA FITNESS">
         <div style="display: grid; gap: 1.5rem;">
           <div>
-            <input type="text" name="name" placeholder="Votre nom" required style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+            <input type="text" placeholder="Votre nom" style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
           </div>
           <div>
-            <input type="email" name="email" placeholder="Votre email" required style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+            <input type="email" placeholder="Votre email" style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
           </div>
           <div>
-            <input type="tel" name="phone" placeholder="Votre téléphone" style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+            <input type="tel" placeholder="Votre téléphone" style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
           </div>
           <div>
-            <select name="program" style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+            <select style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
               <option>Programme qui vous intéresse</option>
               <option>Perte de poids</option>
               <option>Prise de masse</option>
@@ -482,7 +1193,7 @@
             </select>
           </div>
           <div>
-            <textarea name="message" placeholder="Votre message (optionnel)" rows="4" style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;"></textarea>
+            <textarea placeholder="Votre message (optionnel)" rows="4" style="width: 100%; padding: 1rem; background: var(--primary-dark); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;"></textarea>
           </div>
           <button type="submit" class="btn">Envoyer la demande <i class="fas fa-paper-plane"></i></button>
         </div>
@@ -497,22 +1208,22 @@
         <a href="#" class="footer-logo">MA<span>FITNESS</span></a>
         <p>Transformez votre corps, libérez votre potentiel avec notre salle de fitness premium et nos coachs experts.</p>
         <div class="app-buttons" style="justify-content: flex-start; margin-top: 1.5rem;">
-          <a href="https://play.google.com/store" class="app-btn android-btn" style="min-width: auto; padding: 0.8rem 1.2rem; margin-right: 0.5rem;" target="_blank" rel="noopener noreferrer" aria-label="Télécharger sur Google Play">
+          <a href="#" class="app-btn android-btn" style="min-width: auto; padding: 0.8rem 1.2rem; margin-right: 0.5rem;">
             <div class="icon">
               <i class="fab fa-android"></i>
             </div>
           </a>
-          <a href="https://apps.apple.com" class="app-btn ios-btn" style="min-width: auto; padding: 0.8rem 1.2rem;" target="_blank" rel="noopener noreferrer" aria-label="Télécharger sur l'App Store">
+          <a href="#" class="app-btn ios-btn" style="min-width: auto; padding: 0.8rem 1.2rem;">
             <div class="icon">
               <i class="fab fa-apple"></i>
             </div>
           </a>
         </div>
         <div class="social-links" style="margin-top: 1.5rem;">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
         </div>
       </div>
       <div class="footer-links">
@@ -521,29 +1232,27 @@
           <li><a href="#about">À propos</a></li>
           <li><a href="#programs">Programmes</a></li>
           <li><a href="#pricing">Tarifs</a></li>
-          <li><a href="#blog">Blog</a></li>
           <li><a href="#testimonials">Témoignages</a></li>
-          <li><a href="#booking">Réservation</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
       <div class="footer-links">
         <h3>Services</h3>
         <ul>
-          <li><a href="#programs">Coaching personnel</a></li>
-          <li><a href="#programs">Nutrition</a></li>
-          <li><a href="#programs">Cours collectifs</a></li>
-          <li><a href="#about">Espace bien-être</a></li>
-          <li><a href="#blog">Événements</a></li>
+          <li><a href="#">Coaching personnel</a></li>
+          <li><a href="#">Nutrition</a></li>
+          <li><a href="#">Cours collectifs</a></li>
+          <li><a href="#">Espace bien-être</a></li>
+          <li><a href="#">Événements</a></li>
         </ul>
       </div>
       <div class="footer-links">
         <h3>Légal</h3>
         <ul>
-          <li><a href="#footer">Mentions légales</a></li>
-          <li><a href="#footer">CGU</a></li>
-          <li><a href="#footer">Politique de confidentialité</a></li>
-          <li><a href="#footer">Cookies</a></li>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">CGU</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">Cookies</a></li>
         </ul>
       </div>
     </div>
@@ -552,7 +1261,189 @@
     </div>
   </footer>
 
-  <!-- Main JavaScript -->
-  <script src="app.js"></script>
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      menuBtn.innerHTML = navLinks.classList.contains('active') 
+        ? '<i class="fas fa-times"></i>' 
+        : '<i class="fas fa-bars"></i>';
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        document.querySelector('.navbar').classList.add('scrolled');
+      } else {
+        document.querySelector('.navbar').classList.remove('scrolled');
+      }
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        if (navLinks.classList.contains('active')) {
+          navLinks.classList.remove('active');
+          menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        }
+
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          
+          // Add staggered delays for child elements
+          if (entry.target.classList.contains('feature-list')) {
+            const listItems = entry.target.querySelectorAll('li');
+            listItems.forEach((item, index) => {
+              item.style.transitionDelay = `${index * 0.1}s`;
+            });
+          }
+          
+          if (entry.target.classList.contains('grid')) {
+            const cards = entry.target.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+              card.style.transitionDelay = `${index * 0.2}s`;
+            });
+          }
+          
+          if (entry.target.classList.contains('testimonial-grid')) {
+            const testimonials = entry.target.querySelectorAll('.testimonial-card');
+            testimonials.forEach((card, index) => {
+              card.style.transitionDelay = `${index * 0.2}s`;
+            });
+          }
+        }
+      });
+    }, observerOptions);
+
+    // Observe all elements with animation classes
+    document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(element => {
+      observer.observe(element);
+    });
+
+    // Page load animations
+    window.addEventListener('load', () => {
+      const heroElements = document.querySelectorAll('.hero .fade-in');
+      heroElements.forEach((element, index) => {
+        element.style.transitionDelay = `${index * 0.3}s`;
+        element.classList.add('visible');
+      });
+    });
+
+    // Form submission animation
+    const contactForm = document.querySelector('form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const submitBtn = this.querySelector('.btn');
+        const originalText = submitBtn.innerHTML;
+        
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+        submitBtn.disabled = true;
+        
+        // Simulate form submission
+        setTimeout(() => {
+          submitBtn.innerHTML = '<i class="fas fa-check"></i> Message envoyé !';
+          submitBtn.style.background = '#2ecc71';
+          
+          setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            submitBtn.style.background = '';
+            contactForm.reset();
+          }, 2000);
+        }, 1500);
+      });
+    }
+
+    // Add hover effect to pricing cards
+    document.querySelectorAll('.pricing-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-15px) rotateX(5deg)';
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0) rotateX(0)';
+      });
+    });
+
+    // App buttons interaction
+    document.querySelectorAll('.app-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const platform = this.classList.contains('android-btn') ? 'Android' : 'iOS';
+        const originalText = this.querySelector('.text').innerHTML;
+        
+        // Animation de téléchargement
+        this.querySelector('.text').innerHTML = platform === 'Android' 
+          ? '<span>Téléchargement...</span><span>Google Play</span>'
+          : '<span>Téléchargement...</span><span>App Store</span>';
+        
+        this.querySelector('.icon').innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        
+        // Simulation du téléchargement
+        setTimeout(() => {
+          this.querySelector('.text').innerHTML = originalText;
+          this.querySelector('.icon').innerHTML = platform === 'Android'
+            ? '<i class="fab fa-android"></i>'
+            : '<i class="fab fa-apple"></i>';
+          
+          // Message de confirmation
+          const message = document.createElement('div');
+          message.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--accent-red);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            z-index: 10000;
+            animation: slideIn 0.5s ease-out;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+          `;
+          message.innerHTML = `<i class="fas fa-check-circle"></i> L'application ${platform} sera bientôt disponible !`;
+          document.body.appendChild(message);
+          
+          setTimeout(() => {
+            message.style.animation = 'slideOut 0.5s ease-out forwards';
+            setTimeout(() => message.remove(), 500);
+          }, 3000);
+        }, 1500);
+      });
+    });
+
+    // Ajouter le style pour les animations du message
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
 </body>
 </html>
