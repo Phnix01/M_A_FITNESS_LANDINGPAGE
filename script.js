@@ -10,7 +10,8 @@ const splashAnim = lottie.loadAnimation({
   path: 'assets/animations/loading_hand.json'
 });
 
-const splashTimeout = setTimeout(hideSplash, 4000);
+splashAnim.setSpeed(0.9);
+const splashTimeout = setTimeout(hideSplash, 4400);
 
 splashAnim.addEventListener('complete', () => {
   playCount++;
