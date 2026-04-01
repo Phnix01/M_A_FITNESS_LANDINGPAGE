@@ -1,3 +1,31 @@
+// Splash Screen
+const splashScreen = document.getElementById('splashscreen');
+let playCount = 0;
+
+const splashAnim = lottie.loadAnimation({
+  container: document.getElementById('lottie-container'),
+  renderer: 'svg',
+  loop: false,
+  autoplay: true,
+  path: 'assets/animations/loading_hand.json'
+});
+
+const splashTimeout = setTimeout(hideSplash, 4000);
+
+splashAnim.addEventListener('complete', () => {
+  playCount++;
+  if (playCount < 2) {
+    splashAnim.goToAndPlay(0);
+  } else {
+    hideSplash();
+  }
+});
+
+function hideSplash() {
+  clearTimeout(splashTimeout);
+  splashScreen.classList.add('hidden');
+}
+
 // Mobile Menu Toggle
 const menuBtn = document.querySelector('.mobile-menu-btn');
 const navLinks = document.querySelector('.nav-links');

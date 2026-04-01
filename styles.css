@@ -15,6 +15,46 @@
   --transition: all 0.4s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+/* ===================================
+   Splash Screen
+   =================================== */
+
+#splashscreen {
+  position: fixed;
+  inset: 0;
+  background: var(--primary-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+#splashscreen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#lottie-container {
+  width: 220px;
+  height: 220px;
+}
+
+.splash-logo {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  color: var(--text-primary);
+}
+
+.splash-logo span {
+  color: var(--accent-red);
+}
+
 /* Reset */
 * {
   margin: 0;
